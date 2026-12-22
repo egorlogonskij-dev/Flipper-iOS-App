@@ -54,6 +54,10 @@ struct Provider: AppIntentTimelineProvider {
 
 extension UserDefaults {
     static var group: UserDefaults {
-        .init(suiteName: "group.com.flipperdevices.main")!
+        let group = "group.com.flipperdevices.main"
+        guard FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: group
+        ) != nil else { return .standard }
+        return UserDefaults(suiteName: group) ?? .standard
     }
 }

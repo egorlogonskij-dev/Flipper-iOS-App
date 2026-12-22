@@ -81,7 +81,13 @@ extension FileManager {
     }
 
     var groupContainer: URL? {
-        containerURL(forSecurityApplicationGroupIdentifier: .appGroup)
+        #if targetEnvironment(simulator)
+        // Simulator can return a group URL even without the entitlement.
+        if ProcessInfo.processInfo.arguments.contains("-NoAppGroup") {
+            return nil
+        }
+        #endif
+        return containerURL(forSecurityApplicationGroupIdentifier: .appGroup)
     }
 }
 

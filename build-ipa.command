@@ -27,11 +27,12 @@ xcodebuild -project Flipper/Flipper.xcodeproj \
     -skipMacroValidation \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
-    FLIPPER_PACKAGE_RU=YES build
+    CURRENT_PROJECT_VERSION=1 FLIPPER_PACKAGE_RU=YES build
 
 app="$derived/Build/Products/Release-iphoneos/Flipper.app"
 test -x "$app/Flipper"
 test "$(plutil -extract CFBundleDevelopmentRegion raw "$app/Info.plist")" = ru
+test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = 1
 xcrun lipo "$app/Flipper" -verify_arch arm64
 for ext in KeyPreview ActivityWidget LiveWidgetExtension; do
     test -x "$app/PlugIns/$ext.appex/$ext"

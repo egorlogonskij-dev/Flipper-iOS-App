@@ -16,7 +16,7 @@ class SyncedManifest: ManifestStorage {
     func upsert(_ manifest: Manifest) async throws {
         try await storage.write(manifest, at: manifestPath)
         UserDefaults
-            .group
+            .flipperDefaults
             .set(manifest.items.keys.map(\.string), forKey: "synced_manifest")
     }
 

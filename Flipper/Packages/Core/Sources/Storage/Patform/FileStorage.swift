@@ -2,15 +2,16 @@ import Peripheral
 import Foundation
 
 actor FileStorage {
-    nonisolated var baseURL: URL {
-        // swiftlint:disable force_unwrapping
-        FileManager
-            .default
-            .containerURL(forSecurityApplicationGroupIdentifier: .appGroup)!
-        // swiftlint:enable force_unwrapping
-    }
+    nonisolated let baseURL: URL
 
-    init() {}
+    init(
+        group: URL? = FileManager.default.groupContainer,
+        support: URL = .applicationSupportDirectory
+    ) {
+        // A reset must only affect Flipper's own files in Application Support.
+        baseURL = group ?? support.appendingPathComponent(
+            "Flipper", isDirectory: true)
+    }
 
     func isExists(_ path: Path) -> Bool {
         makeURL(for: path).isExists
@@ -80,6 +81,7 @@ actor FileStorage {
     }
 
     func reset() throws {
+        guard baseURL.isExists else { return }
         let contents = try FileManager
             .default
             .contentsOfDirectory(atPath: baseURL.path)

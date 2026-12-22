@@ -8,6 +8,7 @@ public class Notifications: NSObject, ObservableObject {
     public static let shared: Notifications = .init()
 
     let firmwareReleaseTopic = "flipper_update_firmware_release"
+    private var configured = false
 
     public enum Error: Swift.Error {
         case notAllowed
@@ -15,6 +16,7 @@ public class Notifications: NSObject, ObservableObject {
 
     public var isEnabled: Bool {
         get async {
+            guard configured else { return false }
             let center = UNUserNotificationCenter.current()
             let settings = await center.notificationSettings()
             return settings.authorizationStatus == .authorized &&
@@ -28,14 +30,22 @@ public class Notifications: NSObject, ObservableObject {
     }
 
     private func setup() {
-        FirebaseApp.configure()
+        guard
+            let path = Bundle.main.path(
+                forResource: "GoogleService-Info", ofType: "plist"),
+            let options = FirebaseOptions(contentsOfFile: path),
+            options.bundleID == Bundle.main.bundleIdentifier
+        else { return }
 
+        FirebaseApp.configure(options: options)
+        configured = true
         Messaging.messaging().delegate = self
 
         UNUserNotificationCenter.current().delegate = self
     }
 
     public func enable() async throws {
+        guard configured else { throw Error.notAllowed }
         let center = UNUserNotificationCenter.current()
         var settings = await center.notificationSettings()
 
@@ -66,6 +76,7 @@ public class Notifications: NSObject, ObservableObject {
     }
 
     public func disable() async {
+        guard configured else { return }
         do {
             let messaging = Messaging.messaging()
             if messaging.apnsToken != nil, messaging.fcmToken != nil {

@@ -2,12 +2,14 @@ import Countly
 
 public class CountlyAnalytics {
     private let hostURL = "https://countly.flipp.dev/"
+    private var started = false
 
     public init() {
         #if !DEBUG
         guard let appKey = Bundle
             .main
-            .object(forInfoDictionaryKey: "COUNTLY_APP_KEY") as? String
+            .object(forInfoDictionaryKey: "COUNTLY_APP_KEY") as? String,
+            !appKey.isEmpty
         else {
             logger.error("countly: COUNTLY_APP_KEY not found")
             return
@@ -17,11 +19,13 @@ public class CountlyAnalytics {
         config.deviceID = DeviceID.uuidString
         config.host = hostURL
         Countly.sharedInstance().start(with: config)
+        started = true
         #endif
     }
 
     private func recordEvent(key: String, segmentation: [String: String]?) {
         #if !DEBUG
+        guard started else { return }
         Countly.sharedInstance().recordEvent(key, segmentation: segmentation)
         #endif
     }

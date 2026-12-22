@@ -79,8 +79,11 @@ public struct UserDefault<T> {
 }
 
 public extension UserDefaults {
-    static var group: UserDefaults {
-        .init(suiteName: "group.com.flipperdevices.main")!
+    static var flipperDefaults: UserDefaults {
+        guard FileManager.default.groupContainer != nil else {
+            return .standard
+        }
+        return UserDefaults(suiteName: String.appGroup) ?? .standard
     }
 }
 

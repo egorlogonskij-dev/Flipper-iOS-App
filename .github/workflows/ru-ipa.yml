@@ -25,3 +25,22 @@ jobs:
           path: build/Flipper-RU-unsigned.ipa
           if-no-files-found: error
           retention-days: 7
+
+  launch:
+    runs-on: macos-15-intel
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check first launch and relaunch without App Groups
+        run: bash .github/check-launch.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Flipper-RU-launch
+          path: build/launch-*.png
+          if-no-files-found: ignore
+          retention-days: 7
