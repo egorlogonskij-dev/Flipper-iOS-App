@@ -9,17 +9,17 @@ struct FlipperShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SendArchivedItem(),
             phrases: [
-                "\(.applicationName) send item",
-                "\(.applicationName) emulate item",
-                "Send item from \(.applicationName)",
-                "Emulate item on \(.applicationName)"
+                "\(.applicationName) отправь элемент",
+                "\(.applicationName) эмулируй элемент",
+                "Отправить элемент из \(.applicationName)",
+                "Эмулировать элемент на \(.applicationName)"
             ]
         )
         AppShortcut(
             intent: PlayAlert(),
             phrases: [
-                "Find \(.applicationName)",
-                "Find my \(.applicationName)"
+                "Найти \(.applicationName)",
+                "Где мой \(.applicationName)"
             ]
         )
     }

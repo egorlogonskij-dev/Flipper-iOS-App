@@ -9,26 +9,26 @@ struct SpeedTestView: View {
     var body: some View {
         VStack {
             Spacer()
-            Text(String("current: \(speedTest.bps) bps"))
+            Text(String("Сейчас: \(speedTest.bps) Б/с"))
             Spacer()
-            Text(String("range: \(speedTest.bpsMin) ~ \(speedTest.bpsMax) bps"))
+            Text(String("Замеры: \(speedTest.bpsMin)–\(speedTest.bpsMax) Б/с"))
             Spacer()
-            Text(String("total: \(speedTest.totalBPS) bps"))
+            Text(String("Средняя: \(speedTest.totalBPS) Б/с"))
             Spacer()
-            Text("Packet size: \(Int(speedTest.packetSize))")
+            Text("Размер пакета: \(Int(speedTest.packetSize))")
             Slider(
                 value: $speedTest.packetSize,
                 in: (1.0 ... Double(speedTest.maximumPacketSize)),
                 step: 1.0
             ) {
-                Text("Packet size")
+                Text("Размер пакета")
             } minimumValueLabel: {
                 Text("1")
             } maximumValueLabel: {
                 Text(String(speedTest.maximumPacketSize))
             }
             Spacer()
-            Button(speedTest.isRunning ? "Stop" : "Start") {
+            Button(speedTest.isRunning ? "Остановить" : "Начать") {
                 switch speedTest.isRunning {
                 case true:
                     speedTest.stop()
@@ -49,7 +49,7 @@ struct SpeedTestView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Speed Test")
+                Title("Проверка скорости")
             }
         }
         .onDisappear {

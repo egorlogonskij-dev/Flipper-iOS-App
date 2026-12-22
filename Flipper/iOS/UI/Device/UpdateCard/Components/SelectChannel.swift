@@ -41,7 +41,7 @@ struct SelectChannelButton: View {
         case .development: return "Dev \(version.name)"
         case .candidate: return "RC \(version.name.dropLast(3))"
         case .release: return "Release \(version.name)"
-        case .custom: return "Custom"
+        case .custom: return "Своя"
         }
     }
 

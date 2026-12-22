@@ -9,9 +9,9 @@ extension ImportView {
                     .frame(width: 101, height: 60)
 
                 VStack(spacing: 4) {
-                    Text("Expired Link")
+                    Text("Срок действия ссылки истёк")
                         .font(.system(size: 14, weight: .medium))
-                    Text("Unable to import file from this link")
+                    Text("Не удалось импортировать файл по ссылке")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.black30)
                 }

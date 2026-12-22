@@ -6,8 +6,8 @@ struct RFIDCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            PropertyView(name: "Key Type:", value: item.keyType)
-            PropertyView(name: "Data:", value: item.data)
+            PropertyView(name: "Тип ключа:", value: item.keyType)
+            PropertyView(name: "Данные:", value: item.data)
         }
     }
 }

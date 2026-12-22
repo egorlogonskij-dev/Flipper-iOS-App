@@ -91,11 +91,11 @@ extension InfraredView {
                 PrincipalToolbarItems {
                     let description = switch viewState {
                     case .loadLayoyt:
-                        "Downloading layout"
+                        "Загрузка раскладки"
                     case .syncing(_, let progress):
-                        "Uploading to Flipper: \(Int(progress * 100))%"
+                        "Передача на Flipper: \(Int(progress * 100))%"
                     default:
-                        "Remote"
+                        "Пульт"
                     }
                     Title(file.name, description: description)
                 }

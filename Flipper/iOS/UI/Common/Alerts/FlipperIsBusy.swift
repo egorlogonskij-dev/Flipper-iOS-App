@@ -10,10 +10,10 @@ struct FlipperIsBusyAlert: View {
                 .padding(.top, 17)
 
             VStack(spacing: 4) {
-                Text("Flipper is Busy")
+                Text("Flipper занят")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("Exit the current app on Flipper to use this feature")
+                Text("Чтобы продолжить, закройте приложение на Flipper")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -24,7 +24,7 @@ struct FlipperIsBusyAlert: View {
                 isPresented = false
                 goToRemote()
             } label: {
-                Text("Go to Remote Control")
+                Text("К управлению")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

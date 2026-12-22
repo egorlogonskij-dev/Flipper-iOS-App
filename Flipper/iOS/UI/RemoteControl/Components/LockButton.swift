@@ -14,10 +14,10 @@ extension RemoteControlView {
                 }
 
                 ZStack {
-                    Text("Lock Flipper")
+                    Text("Заблокировать Flipper")
                         .opacity(isLocked ? 0 : 1)
 
-                    Text("Unlock Flipper")
+                    Text("Разблокировать Flipper")
                         .opacity(isLocked ? 1 : 0)
                 }
                 .font(.system(size: 12, weight: .medium))

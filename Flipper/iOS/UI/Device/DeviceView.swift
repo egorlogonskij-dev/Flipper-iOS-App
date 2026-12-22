@@ -110,7 +110,7 @@ struct DeviceView: View {
                             VStack(spacing: 0) {
                                 NavigationButton(
                                     image: "Options",
-                                    title: "Options",
+                                    title: "Настройки",
                                     destination: Destination.options
                                 )
                             }
@@ -120,7 +120,7 @@ struct DeviceView: View {
                                 VStack(spacing: 0) {
                                     ActionButton(
                                         image: "Sync",
-                                        title: "Synchronize"
+                                        title: "Синхронизировать"
                                     ) {
                                         synchronization.start()
                                     }
@@ -130,7 +130,7 @@ struct DeviceView: View {
 
                                     ActionButton(
                                         image: "Alert",
-                                        title: "Play Alert"
+                                        title: "Подать сигнал"
                                     ) {
                                         device.playAlert()
                                     }
@@ -143,7 +143,7 @@ struct DeviceView: View {
                                 if device.status == .noDevice {
                                     ActionButton(
                                         image: "Connect",
-                                        title: "Connect Flipper"
+                                        title: "Подключить Flipper"
                                     ) {
                                         connect()
                                     }
@@ -151,7 +151,7 @@ struct DeviceView: View {
                                     if canConnect {
                                         ActionButton(
                                             image: "Connect",
-                                            title: "Connect"
+                                            title: "Подключить"
                                         ) {
                                             connect()
                                         }
@@ -160,7 +160,7 @@ struct DeviceView: View {
                                     if canDisconnect {
                                         ActionButton(
                                             image: "Disconnect",
-                                            title: "Disconnect"
+                                            title: "Отключить"
                                         ) {
                                             disconnect()
                                         }
@@ -171,7 +171,7 @@ struct DeviceView: View {
                                     if canForget {
                                         ActionButton(
                                             image: "Forget",
-                                            title: "Forget Flipper"
+                                            title: "Забыть Flipper"
                                         ) {
                                             showForgetAction = true
                                         }
@@ -187,17 +187,17 @@ struct DeviceView: View {
                 }
                 .background(Color.background)
                 .confirmationDialog(
-                    "Forget Flipper?",
+                    "Забыть Flipper?",
                     isPresented: $showForgetAction,
                     titleVisibility: .visible,
                     presenting: flipper
                 ) { _ in
-                    Button("Forget Flipper", role: .destructive) {
+                    Button("Забыть Flipper", role: .destructive) {
                         device.forgetDevice()
                     }
                 } message: { flipper in
                     Text(
-                        "App will no longer be paired with " +
+                        "Приложение удалит пару с устройством " +
                         "Flipper \(flipper.name)"
                     )
                 }

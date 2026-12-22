@@ -24,14 +24,14 @@ struct DeletedInfoView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     InfoButton(
                         image: .init("Restore"),
-                        title: "Restore"
+                        title: "Восстановить"
                     ) {
                         restore()
                     }
                     .foregroundColor(.primary)
                     InfoButton(
                         image: .init("Delete"),
-                        title: "Delete Permanently"
+                        title: "Удалить навсегда"
                     ) {
                         delete()
                     }
@@ -54,7 +54,7 @@ struct DeletedInfoView: View {
 
             PrincipalToolbarItems {
                 Title(
-                    item.isNFC ? "Card Info" : "Key Info",
+                    item.isNFC ? "Данные карты" : "Данные ключа",
                     description: item.name.value
                 )
             }

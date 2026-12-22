@@ -345,7 +345,7 @@ extension Archive.Error: CustomStringConvertible {
     public var description: String {
         switch self {
         case .alreadyExists:
-            return "The name is already taken. Please choose a different name."
+            return "Это имя уже занято. Выберите другое."
         }
     }
 }

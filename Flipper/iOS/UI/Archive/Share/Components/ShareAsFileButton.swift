@@ -10,7 +10,7 @@ extension ShareView {
             } label: {
                 VStack(spacing: 12) {
                     Image("ShareAsFile")
-                    Text("Export File")
+                    Text("Экспорт файла")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.a1)
                 }

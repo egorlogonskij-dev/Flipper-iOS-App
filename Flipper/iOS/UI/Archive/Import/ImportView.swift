@@ -108,7 +108,7 @@ struct ImportView: View {
 
             PrincipalToolbarItems {
                 Title(
-                    isEditing ? "Edit Key" : "Add Key",
+                    isEditing ? "Изменить ключ" : "Добавить ключ",
                     description: item.name.value
                 )
             }

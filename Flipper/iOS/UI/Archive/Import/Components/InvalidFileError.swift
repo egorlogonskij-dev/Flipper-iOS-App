@@ -9,9 +9,9 @@ extension ImportView {
                     .frame(width: 115, height: 86)
 
                 VStack(spacing: 4) {
-                    Text("Invalid File Format")
+                    Text("Неверный формат файла")
                         .font(.system(size: 14, weight: .medium))
-                    Text("Unable to import this file")
+                    Text("Не удалось импортировать файл")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.black30)
                 }

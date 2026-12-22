@@ -43,8 +43,8 @@ extension CardView {
 extension ArchiveItem.Status {
     var title: String {
         switch self {
-        case .synchronized: return "Synced"
-        case .synchronizing: return "Syncing..."
+        case .synchronized: return "Синхронизировано"
+        case .synchronizing: return "Синхронизация…"
         default: return ""
         }
     }

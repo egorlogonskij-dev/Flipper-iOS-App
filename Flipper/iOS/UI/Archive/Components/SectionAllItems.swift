@@ -10,7 +10,7 @@ extension ArchiveView {
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("All")
+                    Text("Все")
                         .font(.system(size: 16, weight: .bold))
                 }
 

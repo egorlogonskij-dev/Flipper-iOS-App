@@ -47,7 +47,7 @@ extension ArchiveView {
 
         var body: some View {
             NavigationLink(value: Destination.categoryDeleted) {
-                CategoryRow(image: nil, name: "Deleted", count: count)
+                CategoryRow(image: nil, name: "Удалённые", count: count)
             }
         }
     }

@@ -18,11 +18,11 @@ struct AppReportView: View {
 
     var body: some View {
         List {
-            NavigationListItem(image: "ListBug", title: "Report Bug") {
+            NavigationListItem(image: "ListBug", title: "Сообщить об ошибке") {
                 AppIssueView(application: application)
             }
 
-            NavigationListItem(image: "ListConcern", title: "Report Concern") {
+            NavigationListItem(image: "ListConcern", title: "Пожаловаться") {
                 AppConcernView(application: application)
             }
         }
@@ -36,7 +36,7 @@ struct AppReportView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Report App")
+                Title("Пожаловаться на приложение")
             }
         }
         // TODO: why not? dreaming of NavigationStack

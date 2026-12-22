@@ -11,11 +11,11 @@ struct TransmissionRestrictedAlert: View {
                 .aspectRatio(contentMode: .fit)
                 .padding(.top, 17)
 
-            Text("Transmission is blocked")
+            Text("Передача заблокирована")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 25)
 
-            Text("Transmission on this frequency is restricted in your region")
+            Text("В вашем регионе передача на этой частоте ограничена")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -25,7 +25,7 @@ struct TransmissionRestrictedAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

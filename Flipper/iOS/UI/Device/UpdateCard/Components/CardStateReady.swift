@@ -21,12 +21,12 @@ extension DeviceUpdateCard {
         var description: String {
             switch state {
             case .noUpdates:
-                return "There are no updates in selected channel"
+                return "В выбранном канале нет обновлений"
             case .versionUpdate:
-                return "Update Flipper to the latest version"
+                return "Обновите Flipper до последней версии"
             case .channelUpdate:
-                return "Firmware on Flipper doesn’t match update channel. " +
-                    "Selected version will be installed."
+                return "Текущая прошивка не соответствует каналу. " +
+                    "Будет установлена выбранная версия."
             }
         }
 
@@ -56,7 +56,7 @@ extension DeviceUpdateCard {
 
                     VStack {
                         Text(
-                            "Use the firmware from .tgz files to update"
+                            "Выберите файл прошивки в формате .tgz"
                         )
                         .font(.system(size: 12, weight: .medium))
                         .multilineTextAlignment(.center)

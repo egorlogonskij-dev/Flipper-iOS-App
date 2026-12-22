@@ -24,7 +24,7 @@ struct UpdateProgressView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("What’s New")
+                    Text("Что нового")
                         .font(.system(size: 18, weight: .bold))
 
                     GitHubMarkdown(changelog)

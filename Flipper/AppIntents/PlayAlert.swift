@@ -7,11 +7,11 @@ struct PlayAlert: AppIntent, CustomIntentMigratedAppIntent {
     static let intentClassName = "PlayAlertIntent"
 
     static var title: LocalizedStringResource {
-        "Play Alert"
+        "Подать сигнал"
     }
 
     static var description: IntentDescription {
-        "Play Audiovisual Alert on Flipper"
+        "Подать световой и звуковой сигнал на Flipper"
     }
 
     func perform() async throws -> some IntentResult {

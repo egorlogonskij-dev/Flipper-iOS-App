@@ -17,7 +17,7 @@ struct ConnectionView: View {
             case .poweredOn:
                 HStack(spacing: 0) {
                     HStack(spacing: 8) {
-                        Text("Searching")
+                        Text("Поиск")
                         ProgressView()
                     }
                     .opacity(central.isScanTimeout ? 0 : 1)
@@ -28,7 +28,7 @@ struct ConnectionView: View {
                         showHelpSheet = true
                     } label: {
                         HStack(spacing: 7) {
-                            Text("Help")
+                            Text("Помощь")
                             Image(systemName: "questionmark.circle.fill")
                                 .resizable()
                                 .frame(width: 22, height: 22)
@@ -71,7 +71,7 @@ struct ConnectionView: View {
             }
 
             Spacer()
-            Button("Skip connection") {
+            Button("Пропустить подключение") {
                 device.forgetDevice()
                 router.hideWelcomeScreen()
             }
@@ -89,7 +89,7 @@ struct ConnectionView: View {
                 }
             }
             ToolbarItem(placement: .principal) {
-                Text("Connect your Flipper")
+                Text("Подключите Flipper")
                     .font(.system(size: 22, weight: .bold))
             }
         }
@@ -98,31 +98,31 @@ struct ConnectionView: View {
                 .customBackground(Color.background)
         }
         .alert(
-            "Connection Failed",
+            "Сбой подключения",
             isPresented: $central.isConnectTimeout
         ) {
-            Button("Cancel") {}
-            Button("Retry") {
+            Button("Отмена") {}
+            Button("Повторить") {
                 central.stopScan()
                 central.startScan()
             }
         } message: {
-            Text("Unable to connect to Flipper. " +
-                 "Try to connect again or use Help")
+            Text("Не удалось подключиться к Flipper. " +
+                 "Повторите попытку или откройте раздел «Помощь»")
         }
         .alert(
-            "Unable to Connect to Flipper",
+            "Не удалось подключиться к Flipper",
             isPresented: $isCanceledOrInvalidPin
         ) {
-            Button("Cancel") {}
-            Button("Retry") {
+            Button("Отмена") {}
+            Button("Повторить") {
                 if let uuid = lastUUID {
                     central.connect(to: uuid)
                 }
             }
         } message: {
-            Text("Connection was canceled or the pairing " +
-                 "code was entered incorrectly")
+            Text("Подключение отменено или " +
+                 "введён неверный код сопряжения")
         }
         .onAppear {
             if central.state == .poweredOn {

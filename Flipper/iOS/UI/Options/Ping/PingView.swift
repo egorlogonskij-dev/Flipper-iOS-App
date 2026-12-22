@@ -10,27 +10,27 @@ struct PingView: View {
     var body: some View {
         VStack(spacing: 20) {
             HStack {
-                Text("request timestamp: \(pingTest.requestTimestamp)")
+                Text("Время запроса: \(pingTest.requestTimestamp)")
                 Spacer()
             }
 
             HStack {
-                Text("response timestamp: \(pingTest.responseTimestamp)")
+                Text("Время ответа: \(pingTest.responseTimestamp)")
                 Spacer()
             }
 
             HStack {
-                Text("time: \(pingTest.time) ms")
+                Text("Время: \(pingTest.time) мс")
                 Spacer()
             }
 
             HStack {
-                Text("throughput: \(pingTest.bytesPerSecond) bps")
+                Text("Скорость: \(pingTest.bytesPerSecond) Б/с")
                 Spacer()
             }
 
             HStack {
-                Text("payload size: \(Int(pingTest.payloadSize))")
+                Text("Объём данных: \(Int(pingTest.payloadSize))")
                 Spacer()
             }
 
@@ -39,7 +39,7 @@ struct PingView: View {
                 in: (0...1024),
                 step: 1
             ) {
-                Text("Packet size")
+                Text("Размер пакета")
             } minimumValueLabel: {
                 Text("1")
             } maximumValueLabel: {
@@ -47,7 +47,7 @@ struct PingView: View {
             }
             .padding(.vertical, 30)
 
-            Button("Send ping") {
+            Button("Отправить пинг") {
                 pingTest.sendPing()
             }
         }
@@ -62,7 +62,7 @@ struct PingView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Ping")
+                Title("Пинг")
             }
         }
     }

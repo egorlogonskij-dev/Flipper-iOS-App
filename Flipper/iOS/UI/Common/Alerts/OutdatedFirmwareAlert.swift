@@ -11,13 +11,13 @@ struct OutdatedFirmwareAlert: View {
                 .frame(width: 82, height: 82)
                 .padding(.top, 8)
 
-            Text("Outdated Firmware Version")
+            Text("Устаревшая прошивка")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 24)
 
             Text(
-                "Firmware version on your Flipper is not supported. " +
-                "Please update it via PC"
+                "Эта версия прошивки Flipper не поддерживается. " +
+                "Обновите её с компьютера"
             )
             .font(.system(size: 14, weight: .medium))
             .multilineTextAlignment(.center)
@@ -28,7 +28,7 @@ struct OutdatedFirmwareAlert: View {
                 openURL(.helpToInstallFirmware)
                 isPresented = false
             } label: {
-                Text("How to update Flipper")
+                Text("Как обновить Flipper")
                     .underline()
             }
             .font(.system(size: 14, weight: .medium))
@@ -38,7 +38,7 @@ struct OutdatedFirmwareAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

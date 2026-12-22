@@ -2,12 +2,12 @@ import AppIntents
 
 struct KeyEntity: AppEntity, Identifiable {
     // Placeholder whenever it needs to present your entity’s type onscreen.
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Key"
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Ключ"
     static let defaultQuery = KeyQuery()
 
     static let invalid = KeyEntity(
         id: "-",
-        name: "Not Configured",
+        name: "Не настроено",
         kind: .subghz
     )
 
@@ -64,7 +64,7 @@ extension KeyEntity.Kind {
         case .subghz: "Sub-GHz"
         case .rfid: "RFID 125"
         case .nfc: "NFC"
-        case .infrared: "Infrared"
+        case .infrared: "ИК-управление"
         case .ibutton: "iButton"
         }
     }

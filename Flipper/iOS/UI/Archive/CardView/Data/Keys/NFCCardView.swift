@@ -6,7 +6,7 @@ struct NFCCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            PropertyView(name: "Device Type:", value: item.type)
+            PropertyView(name: "Тип устройства:", value: item.type)
             PropertyView(name: "UID:", value: item.uid)
         }
     }

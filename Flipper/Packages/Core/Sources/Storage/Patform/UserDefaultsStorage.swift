@@ -17,9 +17,6 @@ public class UserDefaultsStorage {
     @UserDefault(key: .logLevelKey, defaultValue: .debug)
     public var logLevel: Logger.Level
 
-    @UserDefault(key: .hasReaderLog, defaultValue: false)
-    public var hasReaderLog: Bool
-
     @UserDefault(key: .showInfraredRemoteTab, defaultValue: true)
     public var showInfraredRemoteTab: Bool
 
@@ -96,7 +93,6 @@ public extension UserDefaults {
         case updateChannel = "updateChannel"
         case installingVersion = "installingVersion"
         case logLevelKey = "logLevel"
-        case hasReaderLog = "hasReaderLog"
         case showAppsUpdate = "showAppsUpdate"
         case hiddenApps = "hiddenApps"
         case showInfraredRemoteTab = "showInfraredRemoteTab"

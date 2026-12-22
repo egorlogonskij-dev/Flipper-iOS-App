@@ -5,9 +5,9 @@ extension DeviceUpdateView {
         @Environment(\.openURL) private var openURL
 
         var text: String {
-            "Flipper’s internal flash storage is full or broken. " +
-            "Free up space or try factory resetting to restore the " +
-            "internal flash storage."
+            "Внутренняя память Flipper заполнена или повреждена. " +
+            "Освободите место или попробуйте " +
+            "сбросить настройки устройства до заводских."
         }
 
         var body: some View {
@@ -19,7 +19,7 @@ extension DeviceUpdateView {
                 Button {
                     openURL(.helpToFactoryReset)
                 } label: {
-                    Text("How to do Factory Reset")
+                    Text("Как сбросить настройки")
                         .font(.system(size: 14, weight: .medium))
                         .underline()
                 }

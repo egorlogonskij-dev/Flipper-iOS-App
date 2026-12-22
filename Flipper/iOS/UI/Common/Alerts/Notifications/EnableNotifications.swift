@@ -11,10 +11,10 @@ struct EnableNotificationsAlert: View {
             VStack(spacing: 4) {
                 Image("NotificationsAlert")
 
-                Text("Enable Push Notifications")
+                Text("Включить уведомления")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("App will notify you about new firmware releases")
+                Text("Приложение сообщит о новых версиях прошивки")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -24,8 +24,8 @@ struct EnableNotificationsAlert: View {
 
             AlertButtons(
                 isPresented: $isPresented,
-                text: "Enable",
-                cancel: "Skip"
+                text: "Включить",
+                cancel: "Пропустить"
             ) {
                 onEnable()
             }

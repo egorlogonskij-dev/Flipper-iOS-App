@@ -11,10 +11,10 @@ struct FlipperIsNotConnectedAlert: View {
                 .padding(.top, 17)
 
             VStack(spacing: 4) {
-                Text("Flipper Not Connected")
+                Text("Flipper не подключён")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("Connect your Flipper Zero to install this app")
+                Text("Для установки подключите Flipper Zero")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -25,7 +25,7 @@ struct FlipperIsNotConnectedAlert: View {
                 selectedTab = .device
                 isPresented = false
             } label: {
-                Text("Go to Connection")
+                Text("Подключить Flipper")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

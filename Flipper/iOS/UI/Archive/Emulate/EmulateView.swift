@@ -64,7 +64,7 @@ struct EmulateView: View {
                     )
                     .opacity(showProgressButton ? 0 : 1)
                     .disabled(!canEmulate)
-                    Bubble("Hold to send continuously")
+                    Bubble("Удерживайте для непрерывной передачи")
                         .offset(y: -34)
                         .opacity(showBubble ? 1 : 0)
                 }

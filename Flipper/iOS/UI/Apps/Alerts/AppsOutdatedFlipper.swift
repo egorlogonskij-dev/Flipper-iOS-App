@@ -7,8 +7,8 @@ struct AppsOutdatedFlipperAlert: View {
 
     var message: AttributedString {
         var string = AttributedString(
-            "This app requires the latest Flipper firmware version " +
-            "from Release channel"
+            "Для этого приложения нужна последняя версия " +
+            "прошивки Flipper из канала Release"
         )
         if let range = string.range(of: "Release") {
             string[range].foregroundColor = .sGreenUpdate
@@ -22,7 +22,7 @@ struct AppsOutdatedFlipperAlert: View {
                 .padding(.top, 17)
 
             VStack(spacing: 4) {
-                Text("To install, update firmware from Release Channel")
+                Text("Обновите прошивку из канала Release")
                     .font(.system(size: 14, weight: .bold))
                     .multilineTextAlignment(.center)
 
@@ -37,7 +37,7 @@ struct AppsOutdatedFlipperAlert: View {
                 selectedTab = .device
                 isPresented = false
             } label: {
-                Text("Go to Firmware Update")
+                Text("Перейти к обновлению")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

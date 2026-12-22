@@ -9,11 +9,11 @@ struct InfraredFlipperNotConnectedError: View {
             VStack(spacing: 4) {
                 Image("AppAlertNotConnected")
 
-                Text("Flipper Not Connected")
+                Text("Flipper не подключён")
                     .font(.system(size: 12, weight: .bold))
                     .multilineTextAlignment(.center)
 
-                Text("Connect your Flipper to use remote")
+                Text("Чтобы пользоваться пультом, подключите Flipper")
                     .font(.system(size: 12, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -22,7 +22,7 @@ struct InfraredFlipperNotConnectedError: View {
             Button {
                 selectedTab = .device
             } label: {
-                Text("Go to Connection")
+                Text("Подключить Flipper")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.a2)
             }

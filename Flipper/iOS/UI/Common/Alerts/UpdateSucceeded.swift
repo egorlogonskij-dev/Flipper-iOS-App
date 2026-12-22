@@ -8,7 +8,7 @@ struct UpdateSucceededAlert: View {
     var message: AttributedString {
         var version = AttributedString(firmwareVersion)
         version.foregroundColor = .primary
-        var message = AttributedString(" was installed on your Flipper")
+        var message = AttributedString(" установлена на Flipper")
         message.foregroundColor = .init(.black40)
         return version + message
     }
@@ -20,7 +20,7 @@ struct UpdateSucceededAlert: View {
                 .foregroundColor(.blackBlack20)
                 .padding(.top, 17)
 
-            Text("Update Successful")
+            Text("Обновление завершено")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(.sGreenUpdate)
                 .padding(.top, 24)
@@ -34,7 +34,7 @@ struct UpdateSucceededAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Ok")
+                Text("ОК")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

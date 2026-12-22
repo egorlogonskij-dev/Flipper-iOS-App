@@ -70,7 +70,7 @@ struct InfraredSquareButton<Content: View>: View {
 
 #Preview("Syncing") {
     InfraredSquareButton {
-        Text("Syncing")
+        Text("Синхронизация")
             .foregroundColor(Color.white)
     }
     .frame(width: 100, height: 100)

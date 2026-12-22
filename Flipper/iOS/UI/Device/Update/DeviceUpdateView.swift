@@ -29,10 +29,10 @@ struct DeviceUpdateView: View {
 
     var title: String {
         switch state {
-        case .error(.noInternet): return "Update Not Started"
-        case .error(.noCard): return "Unable to Update"
-        case .error(.noDevice): return "Update Failed"
-        default: return "Updating your Flipper"
+        case .error(.noInternet): return "Обновление не началось"
+        case .error(.noCard): return "Не удалось обновить"
+        case .error(.noDevice): return "Не удалось обновить"
+        default: return "Обновление Flipper"
         }
     }
 
@@ -93,19 +93,19 @@ struct DeviceUpdateView: View {
                     ? confirmCancel()
                     : dismiss()
             } label: {
-                Text(isUpdating ? "Cancel" : "Close")
+                Text(isUpdating ? "Отмена" : "Закрыть")
                     .font(.system(size: 16, weight: .medium))
             }
             .padding(.bottom, 8)
         }
         .alert(isPresented: $showCancelUpdate) {
             Alert(
-                title: Text("Stop Update?"),
+                title: Text("Остановить обновление?"),
                 message: Text(
-                    "Flipper will still have the previous firmware version"
+                    "На Flipper останется прежняя версия прошивки"
                 ),
-                primaryButton: .default(.init("Continue")),
-                secondaryButton: .default(.init("Stop")) {
+                primaryButton: .default(.init("Продолжить")),
+                secondaryButton: .default(.init("Остановить")) {
                     cancel()
                 })
         }

@@ -22,7 +22,7 @@ struct AppsSegments: View {
                 selected: $selected,
                 id: .all,
                 image: "AllApps",
-                title: "All Apps",
+                title: "Все",
                 namespace: animation
             )
 
@@ -30,7 +30,7 @@ struct AppsSegments: View {
                 selected: $selected,
                 id: .installed,
                 image: "InstalledApps",
-                title: "Installed",
+                title: "Установленные",
                 badge: outdatedCount == 0 ? nil : "\(outdatedCount)",
                 namespace: animation
             )
@@ -85,6 +85,9 @@ struct AppsSegment: View {
                 }
             }
             Text(title)
+                .lineLimit(1)
+                .minimumScaleFactor(0.68)
+                .padding(.horizontal, 4)
                 .font(.system(size: 12, weight: .bold))
             Spacer(minLength: 0)
         }

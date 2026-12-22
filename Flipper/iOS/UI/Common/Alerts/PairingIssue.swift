@@ -7,11 +7,11 @@ struct PairingIssueAlert: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Can’t connect to Flipper")
+            Text("Не удалось подключиться к Flipper")
                 .font(.system(size: 16, weight: .bold))
             Text(
-                "Bluetooth pairing failed. " +
-                "Remove old pairing from iPhone Settings."
+                "Сбой сопряжения по Bluetooth. " +
+                "Удалите старую пару в настройках iPhone."
             )
             .font(.system(size: 14, weight: .medium))
             .multilineTextAlignment(.center)
@@ -24,7 +24,7 @@ struct PairingIssueAlert: View {
                     HStack {
                         Text("1.")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Go to iPhone Bluetooth Settings")
+                        Text("Откройте настройки Bluetooth на iPhone")
                             .font(.system(size: 14, weight: .regular))
                         Spacer()
                     }
@@ -43,7 +43,7 @@ struct PairingIssueAlert: View {
                     HStack {
                         Text("2.")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Choose your Flipper")
+                        Text("Выберите свой Flipper")
                             .font(.system(size: 14, weight: .regular))
                         Spacer()
                     }
@@ -59,7 +59,7 @@ struct PairingIssueAlert: View {
                     HStack {
                         Text("3.")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Press “Forget This Device” button")
+                        Text("Нажмите «Забыть это устройство»")
                             .font(.system(size: 14, weight: .regular))
                         Spacer()
                     }
@@ -75,7 +75,7 @@ struct PairingIssueAlert: View {
                     openURL(.systemSettings)
                     isPresented.wrappedValue = false
                 } label: {
-                    Text("Go to Settings")
+                    Text("Открыть настройки")
                         .roundedButtonStyle(maxWidth: .infinity)
                 }
             }

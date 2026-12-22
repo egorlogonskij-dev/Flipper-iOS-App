@@ -38,7 +38,7 @@ struct FullScreenshotsView: View {
             )
             if screenshots.isEmpty {
                 Spacer()
-                Text("The screenshots for this app are missing")
+                Text("У этого приложения нет снимков экрана")
                 Spacer()
             } else {
                 ScrollScreenshots(
@@ -60,7 +60,7 @@ struct FullScreenshotsView: View {
             let data = imageWithBackground.pngData()
         else { return }
 
-        let name = "Screenshot from \(title)"
+        let name = "Снимок экрана приложения «\(title)»"
         shareImage(name: name, data: data)
     }
 }

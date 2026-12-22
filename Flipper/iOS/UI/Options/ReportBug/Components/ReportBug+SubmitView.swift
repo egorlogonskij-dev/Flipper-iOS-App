@@ -7,7 +7,7 @@ extension ReportBugView {
                 VStack(spacing: 14) {
                     Spinner()
 
-                    Text("Uploading report...")
+                    Text("Отправка отчёта…")
                         .font(.system(size: 17, weight: .medium))
                         .foregroundColor(.black60)
                 }

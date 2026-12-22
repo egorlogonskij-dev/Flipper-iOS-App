@@ -12,12 +12,12 @@ struct ConfirmUpdateAlert: View {
     }
 
     var action: String {
-        isSameChannel ? "Update" : "Install"
+        isSameChannel ? "Обновить" : "Установить"
     }
 
     var message: AttributedString {
         var message = AttributedString(
-            "New firmware \(availableVersion) will be installed")
+            "Будет установлена прошивка \(availableVersion)")
         if let range = message.range(of: "\(availableVersion)") {
             message[range].foregroundColor = availableVersion.color
         }
@@ -27,7 +27,7 @@ struct ConfirmUpdateAlert: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 4) {
-                Text("\(action) Firmware?")
+                Text("\(action) прошивку?")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(message)
@@ -41,7 +41,7 @@ struct ConfirmUpdateAlert: View {
             AlertButtons(
                 isPresented: $isPresented,
                 text: action,
-                cancel: "Cancel"
+                cancel: "Отмена"
             ) {
                 onAction()
             }

@@ -82,9 +82,9 @@ extension InfraredDebugLayout {
                     ProgressView()
                 } else {
                     VStack {
-                        Picker("State", selection: $layoutState) {
+                        Picker("Состояние", selection: $layoutState) {
                             ForEach(states, id: \.self) { state in
-                                Text(state.rawValue.capitalized)
+                                Text(state.displayTitle)
                             }
                         }
                         .pickerStyle(.segmented)
@@ -127,13 +127,25 @@ extension InfraredDebugLayout {
 
         var body: some View {
             VStack {
-                Text("File: '\(file.id)'")
+                Text("Файл «\(file.id)»")
                     .font(.system(size: 14, weight: .medium))
 
                 InfraredLayoutPagesView(layout: layout)
                     .frame(width: UIScreen.main.bounds.width)
                     .frame(maxHeight: .infinity)
             }
+        }
+    }
+}
+
+private extension InfraredLayoutState {
+    var displayTitle: String {
+        switch self {
+        case .default: return "Обычно"
+        case .disabled: return "Выкл."
+        case .emulating: return "Эмуляция"
+        case .syncing: return "Синхр."
+        case .notSupported: return "Недоступно"
         }
     }
 }

@@ -10,7 +10,7 @@ struct ChooseFileButton: View {
         } label: {
             HStack {
                 Spacer()
-                Text("CHOOSE FILE")
+                Text("ВЫБРАТЬ ФАЙЛ")
                     .foregroundColor(.white)
                     .font(.born2bSportyV2(size: 40))
                 Spacer()

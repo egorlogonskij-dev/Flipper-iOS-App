@@ -28,9 +28,6 @@ let package = Package(
             name: "Peripheral",
             path: "../Peripheral"),
         .package(
-            name: "MFKey32v2",
-            path: "../MFKey32v2"),
-        .package(
             name: "Backend",
             path: "../Backend"),
         .package(
@@ -63,7 +60,6 @@ let package = Package(
                 "Analytics",
                 "Activity",
                 "Peripheral",
-                "MFKey32v2",
                 .product(name: "Backend", package: "Backend"),
                 .product(name: "Base64", package: "radix"),
                 .product(name: "DCompression", package: "dcompression"),

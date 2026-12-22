@@ -16,35 +16,35 @@ struct OverlayTestView: View {
                     tapCount += 1
                 } label: {
                     HStack {
-                        Text("Tap Counter")
+                        Text("Счётчик нажатий")
                         Spacer()
                         Text("\(tapCount)")
                             .foregroundColor(.black40)
                     }
                 }
             } header: {
-                Text("Passthrough Check")
+                Text("Проверка нажатий")
             } footer: {
                 Text(
-                    "While the notification banner is visible this " +
-                    "button must stay tappable, but taps on the banner " +
-                    "itself must not reach the screen behind it. " +
-                    "While the alert or popup is visible the whole " +
-                    "screen must be blocked."
+                    "Когда виден баннер, кнопка должна " +
+                    "работать, а нажатия на сам баннер " +
+                    "не должны передаваться экрану под ним. " +
+                    "При появлении диалога или всплывающего окна " +
+                    "весь экран должен блокироваться."
                 )
             }
 
-            Section(header: Text("Overlays")) {
-                Button("Show Alert") {
+            Section(header: Text("Всплывающие окна")) {
+                Button("Показать диалог") {
                     showAlert = true
                 }
-                Button("Show Notification") {
+                Button("Показать уведомление") {
                     showNotification = true
                 }
-                Button("Show Popup") {
+                Button("Открыть всплывающее окно") {
                     showPopup = true
                 }
-                Button("Show Notification, then Alert") {
+                Button("Уведомление, затем диалог") {
                     showNotification = true
                     showAlert = true
                 }
@@ -60,7 +60,7 @@ struct OverlayTestView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Overlay Test")
+                Title("Проверка всплывающих окон")
             }
         }
         .alert(isPresented: $showAlert) {
@@ -69,8 +69,8 @@ struct OverlayTestView: View {
         .notification(isPresented: $showNotification) {
             Banner(
                 image: "Done",
-                title: "Test Notification",
-                description: "Taps around me should pass through"
+                title: "Тестовое уведомление",
+                description: "Нажатия вокруг баннера должны проходить"
             )
         }
         .popup(isPresented: $showPopup) {
@@ -88,12 +88,12 @@ extension OverlayTestView {
         var body: some View {
             VStack(spacing: 24) {
                 VStack(spacing: 4) {
-                    Text("Test Alert")
+                    Text("Тестовый диалог")
                         .font(.system(size: 14, weight: .bold))
 
                     Text(
-                        "Taps on the dimmed background must not " +
-                        "reach the screen behind this alert."
+                        "Нажатия на затемнённый фон не должны " +
+                        "передаваться экрану под этим диалогом."
                     )
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
@@ -104,8 +104,8 @@ extension OverlayTestView {
 
                 AlertButtons(
                     isPresented: $isPresented,
-                    text: "Got It",
-                    cancel: "Cancel"
+                    text: "Понятно",
+                    cancel: "Отмена"
                 ) {
                 }
             }
@@ -118,10 +118,10 @@ extension OverlayTestView {
                 Spacer()
                 Card {
                     VStack(spacing: 4) {
-                        Text("Test Popup")
+                        Text("Тестовое окно")
                             .font(.system(size: 14, weight: .bold))
 
-                        Text("Tap outside to dismiss")
+                        Text("Нажмите за пределами окна, чтобы закрыть его")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(.black40)
                     }

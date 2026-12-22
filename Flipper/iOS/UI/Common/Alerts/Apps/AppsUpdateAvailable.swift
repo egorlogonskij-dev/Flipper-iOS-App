@@ -14,10 +14,10 @@ struct AppsUpdateAvailableBanner: View {
     var body: some View {
         Banner(
             image: image,
-            title: "Update Apps",
-            description: "Apps installed on your Flipper require updates"
+            title: "Обновление приложений",
+            description: "На Flipper есть приложения, которые нужно обновить"
         ) {
-            Button("Go to Update") {
+            Button("К обновлению") {
                 isPresented = false
                 router.showApps.send()
             }

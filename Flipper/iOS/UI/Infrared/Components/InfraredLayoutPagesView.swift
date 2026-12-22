@@ -56,7 +56,7 @@ extension InfraredLayoutPagesView {
         var body: some View {
             switch layoutState {
             case .default:
-                Text("Infrared layout is empty")
+                Text("В раскладке пульта нет кнопок")
                     .font(.system(size: 16, weight: .medium))
             case .syncing, .disabled, .notSupported, .emulating:
                 InfraredLayoutPageView(page: InfraredPageLayout.progressMock)

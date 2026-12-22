@@ -22,7 +22,7 @@ extension InfraredView {
 
                 switch state {
                 case .default:
-                    Text("Skip This Button")
+                    Text("Пропустить кнопку")
                         .foregroundColor(Color.a2)
                         .font(.system(size: 16, weight: .medium))
                         .onTapGesture { onSkip() }

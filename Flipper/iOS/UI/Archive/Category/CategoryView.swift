@@ -17,7 +17,7 @@ extension ArchiveView {
 
         var body: some View {
             ZStack {
-                Text("You have no keys yet")
+                Text("У вас пока нет ключей")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.black40)
                     .opacity(items.isEmpty ? 1 : 0)

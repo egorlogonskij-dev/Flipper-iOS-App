@@ -17,17 +17,17 @@ extension ReportBugView {
 
         var text: AttributedString = {
             var source: AttributedString = """
-                You can also post your bug on our forum so we can fix it \
-                faster. Here is the instruction how to do it.
+                Чтобы мы быстрее исправили ошибку, опишите её на форуме. \
+                Как это сделать.
 
-                Check the bug in TestFlight app version. If it doesn’t \
-                reproduce, then we have already fixed it.
+                Проверьте версию из TestFlight. Если ошибка не повторяется, \
+                мы уже её исправили.
                 """
 
             source.foregroundColor = .black40
 
             guard let range = source.range(
-                of: "Here is the instruction how to do it."
+                of: "Как это сделать."
             ) else {
                 return source
             }
@@ -41,7 +41,7 @@ extension ReportBugView {
 
         var issueID: some View {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Your issue ID:")
+                Text("Номер обращения:")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
 
@@ -54,7 +54,7 @@ extension ReportBugView {
                     Button {
                         copyId()
                     } label: {
-                        Text(showCopied ? "Copied" : "Copy")
+                        Text(showCopied ? "Скопировано" : "Копировать")
                             .foregroundColor(showCopied ? .black40 : .a2)
                     }
                     .disabled(showCopied)
@@ -71,7 +71,7 @@ extension ReportBugView {
         var body: some View {
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    Text("Report Successful")
+                    Text("Отчёт отправлен")
                         .font(.system(size: 18, weight: .bold))
 
                     Image("ReportSuccessful")

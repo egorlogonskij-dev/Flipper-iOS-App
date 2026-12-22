@@ -6,8 +6,8 @@ struct IButtonCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            PropertyView(name: "Key Type:", value: item.type)
-            PropertyView(name: "Data:", value: item.key)
+            PropertyView(name: "Тип ключа:", value: item.type)
+            PropertyView(name: "Данные:", value: item.key)
         }
     }
 }

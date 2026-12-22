@@ -45,11 +45,11 @@ struct InfraredEmulateView: View {
         switch state {
         case .disconnected:
             notSupportEmulateView()
-            EmulateSupportView(text: "Flipper not connected")
+            EmulateSupportView(text: "Flipper не подключён")
                 .padding(.bottom, isEmptySignals ? 0 : 4)
         case .notSupported:
             notSupportEmulateView()
-            EmulateSupportView(text: "Update firmware to use this feature")
+            EmulateSupportView(text: "Для этой функции обновите прошивку")
                 .padding(.bottom, isEmptySignals ? 0 : 4)
         case .synchronizing:
             if isEmptySignals {
@@ -101,8 +101,8 @@ struct InfraredEmulateView: View {
 
     struct EmulateEmptyView: View {
         var body: some View {
-            Text("No buttons saved for this remote yet.\n" +
-                 "Use your Flipper Zero to add some."
+            Text("У этого пульта пока нет кнопок.\n" +
+                 "Добавьте их с помощью Flipper Zero."
             )
             .multilineTextAlignment(.center)
             .font(.system(size: 11, weight: .medium))

@@ -69,7 +69,7 @@ struct AppsCategoryView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title(category.name)
+                Title(CategoryName.displayTitle(category.name))
             }
         }
         .onChange(of: sortOrder) { _ in
@@ -129,11 +129,11 @@ struct AppsCategoryView: View {
     struct EmptyCategoryView: View {
         var body: some View {
             VStack(spacing: 8) {
-                Text("No Apps Yet")
+                Text("Пока нет приложений")
 
                 Text(
-                    "This category is empty or there are no apps " +
-                    "for your Flipper firmware"
+                    "В этой категории пока нет приложений " +
+                    "для вашей версии прошивки"
                 )
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)

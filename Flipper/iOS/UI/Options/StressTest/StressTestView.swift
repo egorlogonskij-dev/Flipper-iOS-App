@@ -19,8 +19,8 @@ struct StressTestView: View {
     var body: some View {
         VStack {
             HStack {
-                Text("success: \(successCount)")
-                Text("error: \(errorCount)")
+                Text("Успешно: \(successCount)")
+                Text("Ошибок: \(errorCount)")
             }
             .padding(.top, 20)
             .padding(.horizontal, 20)
@@ -35,14 +35,14 @@ struct StressTestView: View {
                 Button {
                     stressTest.start()
                 } label: {
-                    Text("Start")
+                    Text("Начать")
                         .roundedButtonStyle(maxWidth: .infinity)
                 }
                 Spacer()
                 Button {
                     stressTest.stop()
                 } label: {
-                    Text("Stop")
+                    Text("Остановить")
                         .roundedButtonStyle(maxWidth: .infinity)
                 }
                 Spacer()
@@ -59,7 +59,7 @@ struct StressTestView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Stress Test")
+                Title("Нагрузочный тест")
             }
         }
         .onDisappear {

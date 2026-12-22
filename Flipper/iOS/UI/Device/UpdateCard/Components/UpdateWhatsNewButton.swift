@@ -25,7 +25,7 @@ struct UpdateWhatsNewButton: View {
                 .resizable()
                 .frame(width: 12, height: 12)
 
-            Text("What’s New")
+            Text("Что нового")
                 .font(.system(size: 12))
         }
         .padding(.horizontal, 8)

@@ -7,7 +7,7 @@ struct SendButton: View {
         ZStack {
             HStack {
                 Spacer()
-                Text(isEmulating ? "Sending..." : "Send")
+                Text(isEmulating ? "Отправка…" : "Отправить")
                     .font(.born2bSportyV2(size: 23))
                 Spacer()
             }

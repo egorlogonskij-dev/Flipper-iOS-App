@@ -81,10 +81,10 @@ struct AppSearchView: View {
     struct Placeholder: View {
         var body: some View {
             VStack(spacing: 4) {
-                Text("Enter at least 2 symbols")
+                Text("Введите хотя бы два символа,")
                     .font(.system(size: 14, weight: .medium))
 
-                Text("to search for some apps")
+                Text("чтобы найти приложение")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
             }
@@ -96,10 +96,10 @@ struct AppSearchView: View {
 
         var body: some View {
             VStack(spacing: 4) {
-                Text("No Results Found")
+                Text("Ничего не найдено")
                     .font(.system(size: 14, weight: .medium))
 
-                Text("for “\(query)”")
+                Text("по запросу «\(query)»")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
             }

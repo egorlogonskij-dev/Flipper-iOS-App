@@ -17,12 +17,12 @@ extension AppView {
 
         var body: some View {
             HStack {
-                Column(key: "Version", value: version)
+                Column(key: "Версия", value: version)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
                 Divider()
                     .foregroundColor(.black4)
-                Column(key: "Size", value: length)
+                Column(key: "Размер", value: length)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
             }

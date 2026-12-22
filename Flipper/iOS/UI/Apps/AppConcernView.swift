@@ -20,7 +20,7 @@ struct AppConcernView: View {
     }
 
     var placeholder: String {
-        "Describe why are you reporting this app (enter at least 5 characters)"
+        "Укажите причину жалобы (не менее 5 символов)"
     }
 
     var placeholderColor: Color {
@@ -41,7 +41,7 @@ struct AppConcernView: View {
     var body: some View {
         VStack {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Description")
+                Text("Описание")
                     .font(.system(size: 16, weight: .bold))
 
                 ZStack(alignment: .topLeading) {
@@ -67,7 +67,7 @@ struct AppConcernView: View {
                 Button {
                     report()
                 } label: {
-                    Text("Submit")
+                    Text("Отправить")
                         .font(.system(size: 16, weight: .bold))
                         .frame(height: 47)
                         .frame(maxWidth: .infinity)
@@ -89,7 +89,7 @@ struct AppConcernView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Report Abuse")
+                Title("Сообщить о нарушении")
             }
         }
         .notification(isPresented: notifications.apps.showReported) {

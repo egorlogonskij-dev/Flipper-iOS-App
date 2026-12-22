@@ -12,11 +12,11 @@ struct MobileUpdateAlert: View {
                 .frame(width: 120, height: 72)
                 .padding(.top, 8)
 
-            Text("Flipper App Update")
+            Text("Обновление приложения Flipper")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 24)
 
-            Text("New version is available to install")
+            Text("Доступна новая версия")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -26,7 +26,7 @@ struct MobileUpdateAlert: View {
                 openURL(.appStore)
                 isPresented = false
             } label: {
-                Text("Go to App Store")
+                Text("Открыть App Store")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

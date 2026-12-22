@@ -11,11 +11,11 @@ extension ArchiveView {
         @State private var showDeleteSheet = false
 
         var restoreSheetTitle: String {
-            "All deleted keys will be restored and synced with Flipper"
+            "Удалённые ключи будут восстановлены и синхронизированы с Flipper"
         }
 
         var deleteSheetTitle: String {
-            "All this keys will be deleted.\nThis action cannot be undone."
+            "Все эти ключи будут удалены.\nОтменить действие нельзя."
         }
 
         var toolbarActionsColor: Color {
@@ -24,7 +24,7 @@ extension ArchiveView {
 
         var body: some View {
             ZStack {
-                Text("No deleted keys")
+                Text("Нет удалённых ключей")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.black40)
                     .opacity(archive.deleted.isEmpty ? 1 : 0)
@@ -47,14 +47,14 @@ extension ArchiveView {
                     }
                 }
                 PrincipalToolbarItems(alignment: .leading) {
-                    Title("Deleted")
+                    Title("Удалённые")
                 }
                 TrailingToolbarItems {
                     HStack(spacing: 8) {
                         NavBarButton {
                             showRestoreSheet = true
                         } label: {
-                            Text("Restore All")
+                            Text("Восстановить все")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(toolbarActionsColor)
                         }
@@ -63,7 +63,7 @@ extension ArchiveView {
                             isPresented: $showRestoreSheet,
                             titleVisibility: .visible
                         ) {
-                            Button("Restore All") {
+                            Button("Восстановить все") {
                                 archive.restoreAll()
                             }
                         }
@@ -71,7 +71,7 @@ extension ArchiveView {
                         NavBarButton {
                             showDeleteSheet = true
                         } label: {
-                            Text("Delete All")
+                            Text("Удалить все")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(toolbarActionsColor)
                         }
@@ -80,7 +80,7 @@ extension ArchiveView {
                             isPresented: $showDeleteSheet,
                             titleVisibility: .visible
                         ) {
-                            Button("Delete All", role: .destructive) {
+                            Button("Удалить все", role: .destructive) {
                                 archive.deleteAll()
                             }
                         }

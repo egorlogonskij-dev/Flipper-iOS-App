@@ -13,18 +13,17 @@ extension ReportBugView {
 
         var text: AttributedString = {
             var source: AttributedString = """
-                Unable to report bug from the app. Try again later or post \
-                your bug on our forum so we can fix it faster. Here is the \
-                instruction how to do it.
+                Не удалось отправить отчёт. Повторите попытку позже или \
+                опишите ошибку на форуме. Как это сделать.
 
-                Check the bug in TestFlight app version. If it doesn’t \
-                reproduce, then we have already fixed it.
+                Проверьте версию из TestFlight. Если ошибка не повторяется, \
+                мы уже её исправили.
                 """
 
             source.foregroundColor = .black40
 
             guard let range = source.range(
-                of: "Here is the instruction how to do it."
+                of: "Как это сделать."
             ) else {
                 return source
             }
@@ -39,7 +38,7 @@ extension ReportBugView {
         var body: some View {
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    Text("Report Failed")
+                    Text("Не удалось отправить отчёт")
                         .font(.system(size: 18, weight: .bold))
 
                     Image("ReportFailed")

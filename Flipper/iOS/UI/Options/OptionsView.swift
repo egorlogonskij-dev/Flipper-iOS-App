@@ -33,33 +33,33 @@ struct OptionsView: View {
 
     var body: some View {
         List {
-            Section(header: Text("Utils")) {
+            Section(header: Text("Утилиты")) {
                 NavigationLink(value: Destination.ping) {
-                    Text("Ping")
+                    Text("Пинг")
                 }
                 .disabled(!isDeviceAvailable)
                 NavigationLink(value: Destination.stressTest) {
-                    Text("Stress Test")
+                    Text("Нагрузочный тест")
                 }
                 .disabled(!isDeviceAvailable)
                 NavigationLink(value: Destination.speedTest) {
-                    Text("Speed Test")
+                    Text("Проверка скорости")
                 }
                 .disabled(!isDeviceAvailable)
                 NavigationLink(value: Destination.logs) {
-                    Text("Logs")
+                    Text("Журналы")
                 }
-                Button("Backup Keys") {
+                Button("Резервная копия ключей") {
                     Task { share(await archive.backupKeys()) }
                 }
                 .disabled(archive.items.isEmpty)
             }
 
-            Section(header: Text("Remote")) {
+            Section(header: Text("Управление")) {
                 NavigationLink(value: Destination.fileManager) {
-                    Text("File Manager")
+                    Text("Файловый менеджер")
                 }
-                Button("Reboot Flipper") {
+                Button("Перезагрузить Flipper") {
                     device.reboot()
                 }
                 .foregroundColor(isDeviceAvailable ? .accentColor : .gray)
@@ -75,7 +75,7 @@ struct OptionsView: View {
                     Image("ListForum")
                         .renderingMode(.template)
                     Link(destination: .forum) {
-                        Text("Forum")
+                        Text("Форум")
                             .underline()
                     }
                 }
@@ -91,33 +91,33 @@ struct OptionsView: View {
                     Image("ListBug")
                         .renderingMode(.template)
                     NavigationLink(value: Destination.reportBug) {
-                        Text("Report Bug")
+                        Text("Сообщить об ошибке")
                     }
                 }
             }
             .foregroundColor(.primary)
 
             if isDebugMode {
-                Section(header: Text("Debug")) {
+                Section(header: Text("Отладка")) {
                     Toggle(isOn: $isSyncingDisabled) {
-                        Text("Disable automatic syncing")
+                        Text("Отключить автосинхронизацию")
                     }
                     .tint(.a1)
                     Toggle(isOn: $isProvisioningDisabled) {
-                        Text("Disable provisioning")
+                        Text("Отключить настройку региона")
                     }
                     .tint(.a1)
                     Toggle(isOn: $isDevCatalog) {
-                        Text("Use dev catalog")
+                        Text("Тестовый каталог")
                     }
                     .tint(.a1)
 
                     #if DEBUG
                     NavigationLink(value: Destination.overlayTest) {
-                        Text("Overlay test")
+                        Text("Проверка всплывающих окон")
                     }
                     NavigationLink(value: Destination.infrared) {
-                        Text("Infrared layouts")
+                        Text("Раскладки ИК-пультов")
                     }
                     #endif
                 }
@@ -144,7 +144,7 @@ struct OptionsView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Options")
+                Title("Настройки")
             }
         }
         .onChange(of: isDevCatalog) { _ in
@@ -180,8 +180,8 @@ extension OptionsView {
         var body: some View {
             Toggle(isOn: $isNotificationsOn) {
                 VStack(alignment: .leading) {
-                    Text("Push notifications")
-                    Text("Notify about new firmware releases")
+                    Text("Уведомления")
+                    Text("Сообщать о новых версиях прошивки")
                         .font(.system(size: 12))
                         .foregroundColor(.black40)
                 }
@@ -225,12 +225,12 @@ extension OptionsView {
         @State private var showResetApp = false
 
         var body: some View {
-            Button("Reset App") {
+            Button("Сбросить приложение") {
                 showResetApp = true
             }
             .foregroundColor(.sRed)
             .confirmationDialog("", isPresented: $showResetApp) {
-                Button("Reset App", role: .destructive) {
+                Button("Сбросить приложение", role: .destructive) {
                     Task { await AppReset.reset() }
                 }
             }
@@ -248,10 +248,10 @@ extension OptionsView {
 
         var body: some View {
             VStack(alignment: .center) {
-                Text("Flipper Mobile App")
+                Text("Приложение Flipper")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.black20)
-                Text("Version: \(appVersion)")
+                Text("Версия \(appVersion)")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.black40)
             }

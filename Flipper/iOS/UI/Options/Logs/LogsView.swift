@@ -38,7 +38,7 @@ struct LogsView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Logs")
+                Title("Журналы")
             }
             TrailingToolbarItems {
                 NavBarMenu {
@@ -47,7 +47,7 @@ struct LogsView: View {
                             logLevel = level
                         } label: {
                             HStack {
-                                Text(level.rawValue)
+                                Text(level.displayTitle)
                                 if level == logLevel {
                                     Image(systemName: "checkmark")
                                 }
@@ -55,7 +55,7 @@ struct LogsView: View {
                         }
                     }
                 } label: {
-                    Text("Log level")
+                    Text("Уровень журнала")
                         .font(.system(size: 14, weight: .bold))
                         .padding(.horizontal, 4)
                 }
@@ -63,7 +63,7 @@ struct LogsView: View {
                 NavBarButton {
                     Task { await logs.deleteAll() }
                 } label: {
-                    Text("Delete All")
+                    Text("Удалить все")
                         .font(.system(size: 14, weight: .bold))
                         .padding(.horizontal, 4)
                 }
@@ -72,6 +72,20 @@ struct LogsView: View {
         }
         .task {
             logs.reload()
+        }
+    }
+}
+
+private extension Logger.Level {
+    var displayTitle: String {
+        switch self {
+        case .trace: return "Трассировка"
+        case .debug: return "Отладка"
+        case .info: return "Информация"
+        case .notice: return "Уведомления"
+        case .warning: return "Предупреждения"
+        case .error: return "Ошибки"
+        case .critical: return "Критические ошибки"
         }
     }
 }

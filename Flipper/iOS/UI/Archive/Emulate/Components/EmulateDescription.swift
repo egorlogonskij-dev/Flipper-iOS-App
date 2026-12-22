@@ -11,15 +11,15 @@ extension EmulateView {
             switch status {
             case .connected, .synchronized:
                 guard item.status == .synchronized else {
-                    return "Not synced. Unable to send from Flipper."
+                    return "Перед передачей выполните синхронизацию."
                 }
                 return item.kind == .subghz ? sendText : emulateText
             case .connecting:
-                return "Connecting..."
+                return "Подключение…"
             case .synchronizing:
-                return "Syncing..."
+                return "Синхронизация…"
             default:
-                return "Flipper Not Connected"
+                return "Flipper не подключён"
             }
         }
 
@@ -27,13 +27,13 @@ extension EmulateView {
             if isEmulating {
                 return ""
             } else {
-                return "Hold to send from Flipper"
+                return "Удерживайте для передачи с Flipper"
             }
         }
 
         var emulateText: String {
             if isEmulating {
-                return "Emulating on Flipper... Tap to stop"
+                return "Идёт эмуляция на Flipper. Нажмите для остановки"
             } else {
                 return ""
             }

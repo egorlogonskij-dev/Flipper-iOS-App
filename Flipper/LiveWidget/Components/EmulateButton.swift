@@ -7,7 +7,7 @@ struct EmulateButton: View {
         ZStack {
             HStack {
                 Spacer()
-                Text(isEmulating ? "Emulating..." : "Emulate")
+                Text(isEmulating ? "Эмуляция…" : "Эмулировать")
                     .font(.born2bSportyV2(size: 23))
                 Spacer()
             }

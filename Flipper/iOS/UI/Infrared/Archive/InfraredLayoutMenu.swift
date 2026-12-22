@@ -55,8 +55,8 @@ struct InfraredLayoutMenu: View {
             VStack(alignment: .leading, spacing: 0) {
                 InfraredMenuItem(
                     title: item.isFavorite
-                        ? "Added"
-                        : "Add to Favorites",
+                        ? "Добавлено"
+                        : "В избранное",
                     image: item.isFavorite ? "StarFilled" : "Star",
                     imageColor: .sYellow
                 ) {
@@ -68,7 +68,7 @@ struct InfraredLayoutMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "Rename",
+                    title: "Переименовать",
                     image: "Edit"
                 ) {
                     isPresented = false
@@ -79,7 +79,7 @@ struct InfraredLayoutMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "How to Use",
+                    title: "Как пользоваться",
                     image: "HowTo"
                 ) {
                     isPresented = false
@@ -90,7 +90,7 @@ struct InfraredLayoutMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "Delete",
+                    title: "Удалить",
                     image: "Delete",
                     role: .destructive
                 ) {

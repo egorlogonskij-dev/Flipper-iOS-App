@@ -11,10 +11,10 @@ struct SyncProgress: View {
 
     private var description: String {
         return switch progress {
-        case .prepare: "Preparing syncing with Flipper..."
-        case .syncManifest: "Getting files from Flipper..."
-        case .syncFile(_, let file): "Syncing: \(file)"
-        case .done: "Done!"
+        case .prepare: "Подготовка к синхронизации с Flipper…"
+        case .syncManifest: "Получение файлов с Flipper…"
+        case .syncFile(_, let file): "Синхронизация файла \(file)"
+        case .done: "Готово!"
         }
     }
 
@@ -24,7 +24,7 @@ struct SyncProgress: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("Syncing")
+            Text("Синхронизация")
                 .font(.system(size: 18, weight: .bold))
 
             Gauge(value: gaugeValue, in: 0...100) {
@@ -52,7 +52,7 @@ struct SyncProgress: View {
 }
 
 #Preview("Sync File") {
-    SyncProgress(.syncFile(0.67, ".mfkey32.log"))
+    SyncProgress(.syncFile(0.67, "example.ir"))
 }
 
 #Preview("Done") {

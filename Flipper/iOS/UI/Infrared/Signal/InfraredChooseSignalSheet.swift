@@ -17,7 +17,7 @@ struct InfraredChooseSignalSheet: View {
                 .font(.system(size: 16, weight: .medium))
 
             HStack {
-                Text("No")
+                Text("Нет")
                     .foregroundColor(Color.a2)
                     .font(.system(size: 16, weight: .medium))
                     .padding(.horizontal, 36)
@@ -26,7 +26,7 @@ struct InfraredChooseSignalSheet: View {
 
                 Spacer()
 
-                Text("Yes")
+                Text("Да")
                     .foregroundColor(Color.white)
                     .font(.system(size: 16, weight: .medium))
                     .padding(.horizontal, 36)
@@ -38,7 +38,7 @@ struct InfraredChooseSignalSheet: View {
             .padding(.top, 24)
             .padding(.horizontal, 36)
 
-            Text("Skip")
+            Text("Пропустить")
                 .padding(.top, 12)
                 .padding(.bottom, onMac ? 24 : 0)
                 .foregroundColor(Color.a2)

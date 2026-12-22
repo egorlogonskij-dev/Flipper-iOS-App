@@ -17,12 +17,12 @@ struct AppIsRebuildingAlert: View {
             .padding(.top, 24)
 
             VStack(spacing: 4) {
-                Text("App is Rebuilding")
+                Text("Сборка приложения")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(
-                    "A new app version is rebuilding on the server. " +
-                    "Please wait, it can take some time."
+                    "На сервере собирается новая версия приложения. " +
+                    "Это может занять некоторое время."
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
@@ -33,7 +33,7 @@ struct AppIsRebuildingAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

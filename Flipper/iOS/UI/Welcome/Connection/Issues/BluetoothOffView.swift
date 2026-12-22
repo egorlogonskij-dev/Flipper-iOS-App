@@ -9,10 +9,10 @@ struct BluetoothOffView: View {
 
             Image("BluetoothOffIssue")
 
-            Text("Turn On Bluetooth")
+            Text("Включите Bluetooth")
                 .font(.system(size: 16, weight: .medium))
 
-            Text("Bluetooth on your phone is turned off")
+            Text("На телефоне выключен Bluetooth")
                 .multilineTextAlignment(.center)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.black40)
@@ -20,7 +20,7 @@ struct BluetoothOffView: View {
             Button {
                 openURL(.systemSettings)
             } label: {
-                Text("Go to Settings")
+                Text("Открыть настройки")
                     .roundedButtonStyle()
             }
             .padding(.top, 12)

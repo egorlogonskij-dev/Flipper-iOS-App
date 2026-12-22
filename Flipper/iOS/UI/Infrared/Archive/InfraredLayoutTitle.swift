@@ -8,23 +8,23 @@ extension InfraredLayoutView {
         var body: some View {
             switch state {
             case .default, .emulating:
-                Title(keyName, description: "Remote")
+                Title(keyName, description: "Пульт")
             case .disabled:
                 CustomTitle(
                     keyName: keyName,
-                    description: "Flipper not connected",
+                    description: "Flipper не подключён",
                     image: "WarningSmall")
                 .foregroundColor(.red)
             case .syncing:
                 CustomTitle(
                     keyName: keyName,
-                    description: "Syncing...",
+                    description: "Синхронизация…",
                     image: "Syncing")
                 .foregroundColor(.a2)
             case .notSupported:
                 CustomTitle(
                     keyName: keyName,
-                    description: "Not supported emulate",
+                    description: "Эмуляция не поддерживается",
                     image: "WarningSmall")
                 .foregroundColor(.red)
             }

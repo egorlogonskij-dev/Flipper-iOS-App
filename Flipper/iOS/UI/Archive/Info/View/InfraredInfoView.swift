@@ -39,7 +39,7 @@ struct InfraredInfoView: View {
             }
 
             PrincipalToolbarItems {
-                Title(current.name.value, description: "Remote Info")
+                Title(current.name.value, description: "Данные пульта")
             }
 
             TrailingToolbarItems {

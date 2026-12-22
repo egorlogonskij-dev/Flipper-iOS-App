@@ -80,7 +80,7 @@ struct AppsView: View {
                     PrincipalToolbarItems(expanding: true) {
                         HStack(spacing: 14) {
                             SearchField(
-                                placeholder: "App name, description",
+                                placeholder: "Название или описание",
                                 predicate: $predicate
                             )
 

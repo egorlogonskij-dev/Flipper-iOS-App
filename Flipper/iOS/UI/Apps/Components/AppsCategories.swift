@@ -55,7 +55,8 @@ struct AppsCategories: View {
                             .foregroundColor(.black16Black60)
                     }
 
-                    Text(category.name)
+                    Text(CategoryName.displayTitle(category.name))
+                        .minimumScaleFactor(0.75)
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.primary)
                         .lineLimit(1)

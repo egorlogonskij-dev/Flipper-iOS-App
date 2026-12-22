@@ -7,10 +7,10 @@ struct AppHideBanner: View {
     var body: some View {
         Banner(
             image: "Done",
-            title: "App is Hidden",
-            description: "You won't see this app again"
+            title: "Приложение скрыто",
+            description: "Приложение больше не будет отображаться"
         ) {
-            Button("Undo") {
+            Button("Отменить") {
                 isPresented = false
                 undo()
             }

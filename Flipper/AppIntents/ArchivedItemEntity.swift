@@ -6,7 +6,7 @@ import SwiftUI
 @available(iOS 16, *)
 struct ArchivedItemEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(
-        name: "Archived Item"
+        name: "Элемент архива"
     )
 
     static let defaultQuery = ArchivedItemEntityQuery()

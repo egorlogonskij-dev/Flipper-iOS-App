@@ -7,9 +7,9 @@ extension ShareView {
                 Image("SharingNoInternet")
                     .resizable()
                     .frame(width: 83, height: 48)
-                Text("No Internet Connection")
+                Text("Нет интернета")
                     .font(.system(size: 14, weight: .medium))
-                Text("Unable to share this link")
+                Text("Не удалось поделиться ссылкой")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
             }

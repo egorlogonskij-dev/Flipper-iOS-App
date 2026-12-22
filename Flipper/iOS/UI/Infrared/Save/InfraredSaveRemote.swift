@@ -40,7 +40,7 @@ extension InfraredView {
                     }
                 }
                 PrincipalToolbarItems {
-                    Title(file.name, description: "Rename")
+                    Title(file.name, description: "Переименовать")
                 }
                 TrailingToolbarItems {
                     HStack {

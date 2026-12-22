@@ -9,14 +9,13 @@ struct BluetoothAccessView: View {
 
             Image("BluetoothAccessIssue")
 
-            Text("Allow Bluetooth Access")
+            Text("Разрешите доступ к Bluetooth")
                 .font(.system(size: 16, weight: .medium))
 
             Text(
                 """
-                We need Bluetooth access to
-                confirm the connection between
-                your phone and Flipper Device
+                Для подключения телефона к Flipper
+                нужен доступ к Bluetooth
                 """
             )
             .multilineTextAlignment(.center)
@@ -26,7 +25,7 @@ struct BluetoothAccessView: View {
             Button {
                 openURL(.settings)
             } label: {
-                Text("Go to Settings")
+                Text("Открыть настройки")
                     .roundedButtonStyle()
             }
             .padding(.top, 12)

@@ -105,13 +105,13 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NFCReaderUsageDescription</key>
-	<string>NFC is required to read tags</string>
+	<string>Для чтения меток нужен доступ к NFC.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>This will allow Flipper app to connect to your Flipper Device</string>
+	<string>Приложению нужен Bluetooth для подключения к Flipper.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>This will allow Flipper app to connect to your Flipper Device</string>
+	<string>Приложению нужен Bluetooth для подключения к Flipper.</string>
 	<key>NSSiriUsageDescription</key>
-	<string>To control Flipper</string>
+	<string>Siri позволяет управлять Flipper голосом.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>SENTRY_KEY</key>

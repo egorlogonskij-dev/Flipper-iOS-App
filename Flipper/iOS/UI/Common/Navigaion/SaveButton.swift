@@ -5,7 +5,7 @@ struct SaveButton: View {
 
     var body: some View {
         NavBarButton(action: action) {
-            Text("Save")
+            Text("Сохранить")
                 .font(.system(size: 14, weight: .medium))
                 .padding(.horizontal, 8)
         }

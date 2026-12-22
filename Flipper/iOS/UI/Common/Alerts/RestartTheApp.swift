@@ -6,10 +6,10 @@ struct RestartTheAppAlert: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 4) {
-                Text("Restart the app")
+                Text("Перезапустите приложение")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("You need to restart the app to apply changes")
+                Text("Для применения изменений перезапустите приложение")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -19,7 +19,7 @@ struct RestartTheAppAlert: View {
             Button {
                 exit(0)
             } label: {
-                Text("Exit")
+                Text("Выйти")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

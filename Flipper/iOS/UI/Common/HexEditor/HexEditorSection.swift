@@ -92,7 +92,7 @@ struct HexEditorSection: View {
 
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
-            Text("Sector: \(sector.number)")
+            Text("Сектор \(sector.number)")
                 .font(.system(size: 14, weight: .bold, design: .monospaced))
                 .padding(.leading, lineNumberWidth + bytePadding)
                 .padding(.bottom, 6)

@@ -96,7 +96,7 @@ struct ArchiveView: View {
             .toolbar {
                 if !showSearchView {
                     LeadingToolbarItems {
-                        Title("Archive")
+                        Title("Архив")
                             .padding(.leading, 8)
                     }
 
@@ -109,7 +109,7 @@ struct ArchiveView: View {
                     PrincipalToolbarItems(expanding: true) {
                         HStack(spacing: 14) {
                             SearchField(
-                                placeholder: "Search by name and note",
+                                placeholder: "Поиск по имени и заметке",
                                 predicate: $predicate
                             )
 

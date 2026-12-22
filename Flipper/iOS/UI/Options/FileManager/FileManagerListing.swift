@@ -22,7 +22,7 @@ extension FileManagerView {
         @State private var isNewDirectory = false
         @FocusState var isNameFocused: Bool
         var namePlaceholder: String {
-            "\(isNewFile ? "file" : "directory") name"
+            isNewFile ? "Имя файла" : "Имя папки"
         }
 
         @State private var selectedIndexSet: IndexSet?
@@ -104,19 +104,19 @@ extension FileManagerView {
                             Button {
                                 newElement(isDirectory: false)
                             } label: {
-                                Text("File")
+                                Text("Файл")
                             }
 
                             Button {
                                 newElement(isDirectory: true)
                             } label: {
-                                Text("Folder")
+                                Text("Папка")
                             }
 
                             Button {
                                 isFileImporterPresented = true
                             } label: {
-                                Text("Import")
+                                Text("Импорт")
                             }
                         } label: {
                             Image(systemName: "plus")
@@ -125,11 +125,11 @@ extension FileManagerView {
                 }
             }
             .alert(
-                "Directory is not empty",
+                "Папка не пуста",
                 isPresented: $isForceDeletePresented,
                 presenting: selectedIndexSet
             ) { selectedIndexSet in
-                Button("Force Delete", role: .destructive) {
+                Button("Удалить с содержимым", role: .destructive) {
                     Task {
                         await delete(selectedIndexSet, force: true)
                     }
@@ -262,7 +262,7 @@ extension FileManagerView.FileManagerListing {
                     .frame(width: 20)
                 Text(file.name)
                 Spacer()
-                Text("\(file.size) bytes")
+                Text("\(file.size) байт")
             }
             .contentShape(Rectangle())
         }

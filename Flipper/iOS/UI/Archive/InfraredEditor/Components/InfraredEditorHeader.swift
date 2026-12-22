@@ -14,7 +14,7 @@ extension InfraredEditorView {
                     NavBarButton {
                         onCancel()
                     } label: {
-                        Text("Cancel")
+                        Text("Отмена")
                             .foregroundColor(.primary)
                             .font(.system(size: 14, weight: .medium))
                             .padding(.horizontal, 14)
@@ -27,7 +27,7 @@ extension InfraredEditorView {
                     NavBarButton {
                         onSave()
                     } label: {
-                        Text("Save")
+                        Text("Сохранить")
                             .foregroundColor(canSave ? .primary : .black40)
                             .font(.system(size: 14, weight: .medium))
                             .padding(.horizontal, 14)

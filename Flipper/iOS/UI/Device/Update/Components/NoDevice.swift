@@ -8,28 +8,28 @@ extension DeviceUpdateView {
             VStack(spacing: 0) {
                 Image("NoDeviceAlert")
 
-                Text("Can’t connect to Flipper")
+                Text("Не удалось подключиться к Flipper")
                     .font(.system(size: 14, weight: .medium))
                     .padding(.top, 6)
 
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
                         Text("1.")
-                        Text("Check Bluetooth connection with Flipper")
+                        Text("Проверьте подключение к Flipper по Bluetooth")
                     }
                     HStack {
                         Text("2.")
-                        Text("Make sure Flipper is Turned On")
+                        Text("Убедитесь, что Flipper включён")
                     }
                     HStack(alignment: .top) {
                         Text("3.")
                         Text(
-                            "If Flipper doesn’t respond, reboot it and " +
-                            "connect to the app via Bluetooth")
+                            "Если Flipper не отвечает, перезагрузите его и " +
+                            "подключитесь к приложению по Bluetooth")
                     }
                     HStack {
                         Text("4.")
-                        Text("Restart firmware update")
+                        Text("Повторить обновление")
                     }
                 }
                 .font(.system(size: 14, weight: .medium))
@@ -39,7 +39,7 @@ extension DeviceUpdateView {
                 Button {
                     openURL(.helpToReboot)
                 } label: {
-                    Text("Read More")
+                    Text("Подробнее")
                         .font(.system(size: 14, weight: .medium))
                         .underline()
                 }

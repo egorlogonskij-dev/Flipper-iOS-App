@@ -29,7 +29,7 @@ struct BaseInfoView: View {
                     if current.isEditableNFC {
                         InfoButton(
                             image: "HexEditor",
-                            title: "Edit Dump",
+                            title: "Изменить дамп",
                             action: onOpenNFCEdit
                         )
                         .disabled(!isEditable)
@@ -37,13 +37,13 @@ struct BaseInfoView: View {
                     }
                     InfoButton(
                         image: "Share",
-                        title: "Share",
+                        title: "Поделиться",
                         action: onShare
                     )
 
                     InfoButton(
                         image: "Delete",
-                        title: "Delete",
+                        title: "Удалить",
                         action: onDelete,
                         role: .destructive
                     )
@@ -66,7 +66,7 @@ struct BaseInfoView: View {
 
             PrincipalToolbarItems {
                 Title(
-                    current.isNFC ? "Card Info" : "Key Info",
+                    current.isNFC ? "Данные карты" : "Данные ключа",
                     description: current.name.value
                 )
             }

@@ -14,7 +14,7 @@ extension NFCEditorView {
                     NavBarButton {
                         onCancel()
                     } label: {
-                        Text("Close")
+                        Text("Закрыть")
                             .font(.system(size: 14, weight: .medium))
                             .padding(.horizontal, 14)
                     }
@@ -24,10 +24,10 @@ extension NFCEditorView {
                 },
                 trailing: {
                     NavBarMenu {
-                        Button("Save", action: onSave)
-                        Button("Save Dump as...", action: onSaveAs)
+                        Button("Сохранить", action: onSave)
+                        Button("Сохранить дамп как…", action: onSaveAs)
                     } label: {
-                        Text("Save")
+                        Text("Сохранить")
                             .font(.system(size: 14, weight: .medium))
                             .padding(.horizontal, 14)
                     }

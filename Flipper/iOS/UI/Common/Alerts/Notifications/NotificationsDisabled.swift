@@ -8,10 +8,10 @@ struct NotificationsDisabledBanner: View {
     var body: some View {
         Banner(
             image: "Warning",
-            title: "Notifications not enabled",
-            description: "Allow notifications in settings"
+            title: "Уведомления отключены",
+            description: "Разрешите уведомления в настройках"
         ) {
-            Button("Go to Settings") {
+            Button("Открыть настройки") {
                 isPresented = false
                 openURL(.notificationSettings)
             }

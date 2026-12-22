@@ -7,14 +7,14 @@ extension DeviceUpdateCard {
                 .padding(.top, 12)
                 .padding(.horizontal, 12)
 
-            Text("Update started...")
+            Text("Обновление началось…")
                 .padding(.top, 8)
 
             VStack {
                 Text(
-                    "Flipper is updating in offline mode. " +
-                    "Check the device screen for info and wait for " +
-                    "reconnect."
+                    "Flipper обновляется автономно. " +
+                    "Следите за экраном устройства и дождитесь " +
+                    "повторного подключения."
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)

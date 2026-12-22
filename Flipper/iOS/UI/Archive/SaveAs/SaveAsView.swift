@@ -21,7 +21,7 @@ struct SaveAsView: View {
 
                 HStack {
                     Spacer()
-                    Text("Save Dump as..")
+                    Text("Сохранить дамп как…")
                         .font(.system(size: 18, weight: .bold))
                     Spacer()
                 }
@@ -31,7 +31,7 @@ struct SaveAsView: View {
                     Button {
                         save()
                     } label: {
-                        Text("Save")
+                        Text("Сохранить")
                             .foregroundColor(.primary)
                             .font(.system(size: 14, weight: .medium))
                     }

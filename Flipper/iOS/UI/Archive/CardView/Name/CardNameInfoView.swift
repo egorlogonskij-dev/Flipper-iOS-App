@@ -29,7 +29,7 @@ extension CardView {
                 }
 
                 if item.note.isEmpty {
-                    Text("Note is empty")
+                    Text("Нет заметки")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.black30)
                         .italic()

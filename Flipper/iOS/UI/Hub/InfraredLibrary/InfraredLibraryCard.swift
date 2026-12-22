@@ -5,12 +5,12 @@ struct InfraredLibraryCard: View {
     var body: some View {
         HubCard(
             icon: "infrared",
-            title: "Infrared",
+            title: "ИК-управление",
             image: "InfraredRemoteLibrary",
-            subtitle: "Remotes Library",
+            subtitle: "Библиотека пультов",
             description:
-                "Find and save remotes for your devices from a " +
-                "wide range of brands and models"
+                "Находите и сохраняйте пульты для устройств " +
+                "разных марок и моделей"
         ) {
             Badge()
         }
@@ -18,7 +18,7 @@ struct InfraredLibraryCard: View {
 
     struct Badge: View {
         var body: some View {
-            Text("Beta")
+            Text("Бета")
                 .font(.system(size: 12))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)

@@ -9,8 +9,8 @@ struct UpdateFailedAlert: View {
         var version = AttributedString(firmwareVersion)
         version.foregroundColor = .primary
         var message = AttributedString(
-            " wasn’t installed on your Flipper." +
-            " Try to install it again")
+            " не установлена на Flipper." +
+            " Повторите попытку")
         message.foregroundColor = .init(uiColor: .init(.black40))
         return version + message
     }
@@ -20,7 +20,7 @@ struct UpdateFailedAlert: View {
             Image("UpdateFailed")
                 .padding(.top, 17)
 
-            Text("Update Failed")
+            Text("Не удалось обновить")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(.sRed)
                 .padding(.top, 24)
@@ -34,7 +34,7 @@ struct UpdateFailedAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

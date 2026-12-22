@@ -154,14 +154,6 @@ public final class Dependencies: ObservableObject, Sendable {
     }()
 
     @MainActor
-    public var detectReader: DetectReader {
-        .init(
-            pairedDevice: pairedDevice,
-            storage: api.storage,
-            mfKnownKeys: .init(storage: api.storage))
-    }
-
-    @MainActor
     public lazy var applications: Applications = {
         var devURL = #URL("https://catalog.flipp.dev/api/v0")
         var prodURL = #URL("https://catalog.flipperzero.one/api/v0")

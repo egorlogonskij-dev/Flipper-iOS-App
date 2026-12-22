@@ -8,13 +8,13 @@ struct OutdatedMobileCard: View {
             VStack(spacing: 0) {
                 Image("OutdatedMobile")
 
-                Text("Outdated Mobile App Version")
+                Text("Приложение устарело")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
 
                 Text(
-                    "Update the app to the latest version to connect to Flipper"
+                    "Для подключения к Flipper обновите приложение"
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
@@ -24,7 +24,7 @@ struct OutdatedMobileCard: View {
                 Button {
                     openURL(.appStore)
                 } label: {
-                    Text("Go to App Store")
+                    Text("Открыть App Store")
                 }
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.a2)

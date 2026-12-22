@@ -19,7 +19,7 @@ struct InfraredEditorView: View {
         VStack(spacing: 0) {
             Header(
                 title: item.name.value,
-                description: "Edit Remote",
+                description: "Изменить пульт",
                 canSave: canSave,
                 onCancel: cancel,
                 onSave: save

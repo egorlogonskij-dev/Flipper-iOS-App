@@ -16,8 +16,8 @@ extension EmulateView {
 
         var text: String {
             isEmulating
-                ? "Sending..."
-                : "Send"
+                ? "Отправка…"
+                : "Отправить"
         }
 
         var buttonColor: Color {

@@ -44,38 +44,38 @@ struct DeviceInfoView: View {
         ScrollView {
             VStack(spacing: 14) {
                 DeviceInfoViewCard(
-                    title: "Flipper Device",
+                    title: "Устройство Flipper",
                     values: [
-                        "Device Name": deviceName,
-                        "Hardware Model": hardwareModel,
-                        "Hardware Region": hardwareRegion,
-                        "Hardware Region Provisioned":
+                        "Имя устройства": deviceName,
+                        "Модель": hardwareModel,
+                        "Регион устройства": hardwareRegion,
+                        "Назначенный регион":
                             hardwareRegionProvisioned,
-                        "Hardware Version": hardwareVersion,
-                        "Hardware OTP Version": hardwareOTPVersion,
-                        "Serial Number": serialNumber
+                        "Аппаратная версия": hardwareVersion,
+                        "Версия OTP": hardwareOTPVersion,
+                        "Серийный номер": serialNumber
                     ]
                 )
 
                 DeviceInfoViewCard(
-                    title: "Firmware",
+                    title: "Прошивка",
                     values: [
-                        "Software Revision": softwareRevision,
-                        "Build Date": buildDate,
-                        "Target": firmwareTarget,
-                        "Protobuf Version": protobufVersion
+                        "Ревизия ПО": softwareRevision,
+                        "Дата сборки": buildDate,
+                        "Платформа": firmwareTarget,
+                        "Версия Protobuf": protobufVersion
                     ]
                 )
 
                 DeviceInfoViewCard(
-                    title: "Radio Stack",
+                    title: "Радиостек",
                     values: [
-                        "Radio Firmware": radioFirmware
+                        "Прошивка радиомодуля": radioFirmware
                     ]
                 )
 
                 DeviceInfoViewCard(
-                    title: "Other",
+                    title: "Прочее",
                     values: otherKeys
                 )
             }
@@ -93,7 +93,7 @@ struct DeviceInfoView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Device Info")
+                Title("Об устройстве")
             }
             TrailingToolbarItems {
                 ShareButton {

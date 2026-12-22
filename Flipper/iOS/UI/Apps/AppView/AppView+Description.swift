@@ -9,7 +9,7 @@ extension AppView {
 
         struct Title: View {
             var body: some View {
-                Text("Description")
+                Text("Описание")
                     .font(.system(size: 18, weight: .bold))
             }
         }

@@ -8,11 +8,11 @@ extension DeviceUpdateView {
             VStack(spacing: 0) {
                 Image("ServerError")
 
-                Text("Unable to download firmware")
+                Text("Не удалось скачать прошивку")
                     .font(.system(size: 14, weight: .medium))
                     .padding(.top, 6)
 
-                Text("Can't connect to update server")
+                Text("Сервер обновлений недоступен")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black30)
                     .padding(.top, 4)
@@ -20,7 +20,7 @@ extension DeviceUpdateView {
                 Button {
                     retry()
                 } label: {
-                    Text("Retry")
+                    Text("Повторить")
                         .font(.system(size: 16, weight: .medium))
                 }
                 .padding(.top, 12)

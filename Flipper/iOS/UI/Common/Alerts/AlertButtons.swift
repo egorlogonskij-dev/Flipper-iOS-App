@@ -45,6 +45,9 @@ struct AlertButtons: View {
                 isPresented = false
             } label: {
                 Text(text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.68)
+                    .padding(.horizontal, 4)
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(actionColor)
                     .frame(maxWidth: .infinity)
@@ -57,6 +60,9 @@ struct AlertButtons: View {
                 isPresented = false
             } label: {
                 Text(cancel)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.68)
+                    .padding(.horizontal, 4)
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.primary)
                     .frame(maxWidth: .infinity)

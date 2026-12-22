@@ -18,13 +18,13 @@ struct ConfirmDeleteAppAlert: View {
             .cornerRadius(12)
             .padding(.top, 24)
 
-            Text("Delete this App?")
+            Text("Удалить приложение?")
                 .font(.system(size: 14, weight: .bold))
 
             AlertButtons(
                 isPresented: $isPresented,
-                text: "Delete",
-                cancel: "Cancel",
+                text: "Удалить",
+                cancel: "Отмена",
                 isDestructive: true
             ) {
                 onAction()

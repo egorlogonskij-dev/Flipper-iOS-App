@@ -54,7 +54,7 @@ extension InfraredView {
                     }
                 }
                 PrincipalToolbarItems {
-                    Title("Select Device", description: "Step 1 of 3")
+                    Title("Выберите устройство", description: "Шаг 1 из 3")
                 }
             }
             .task {

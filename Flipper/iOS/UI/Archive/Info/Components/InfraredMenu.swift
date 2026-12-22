@@ -18,7 +18,7 @@ struct InfraredMenu: View {
         Card {
             VStack(alignment: .leading, spacing: 0) {
                 InfraredMenuItem(
-                    title: "Edit Remote",
+                    title: "Изменить пульт",
                     image: "InfraredEditor"
                 ) {
                     isPresented = false
@@ -30,7 +30,7 @@ struct InfraredMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "Share Remote",
+                    title: "Поделиться пультом",
                     image: "Share"
                 ) {
                     isPresented = false
@@ -41,7 +41,7 @@ struct InfraredMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "How to Use",
+                    title: "Как пользоваться",
                     image: "HowTo"
                 ) {
                     isPresented = false
@@ -52,7 +52,7 @@ struct InfraredMenu: View {
                     .padding(0)
 
                 InfraredMenuItem(
-                    title: "Delete",
+                    title: "Удалить",
                     image: "Delete",
                     role: .destructive
                 ) {

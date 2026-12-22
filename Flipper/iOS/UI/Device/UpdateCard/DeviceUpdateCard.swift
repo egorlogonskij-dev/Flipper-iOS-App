@@ -35,7 +35,7 @@ struct DeviceUpdateCard: View {
         Card {
             VStack(spacing: 0) {
                 HStack {
-                    Text("Firmware Update")
+                    Text("Обновление прошивки")
                         .font(.system(size: 16, weight: .bold))
                         .padding(.vertical, 2)
                     Spacer()

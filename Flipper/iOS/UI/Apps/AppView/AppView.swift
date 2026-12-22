@@ -9,7 +9,7 @@ struct AppView: View {
 
     var title: String {
         guard !showNotFound else { return "" }
-        return application?.current.name ?? "Loading..."
+        return application?.current.name ?? "Загрузка…"
     }
 
     @State private var application: Application?
@@ -167,7 +167,7 @@ struct AppView: View {
                             HStack {
                                 Image(isHidden ? "AppUnhide" : "AppHide")
 
-                                Text(isHidden ? "Unhide App" : "Hide App")
+                                Text(isHidden ? "Показать" : "Скрыть")
                             }
                         }
 
@@ -177,7 +177,7 @@ struct AppView: View {
                             HStack {
                                 Image("AppReport")
 
-                                Text("Report App")
+                                Text("Пожаловаться на приложение")
                             }
                         }
                     }
@@ -236,12 +236,12 @@ extension AppView {
                     .frame(height: 92)
 
                 VStack(spacing: 4) {
-                    Text("App Not Found")
+                    Text("Приложение не найдено")
                         .font(.system(size: 14, weight: .bold))
                     Text(
                         """
-                        This app doesn’t exist or it was removed
-                        from the App Catalog
+                        Приложение не существует
+                        или его удалили из каталога
                         """
                     )
                     .font(.system(size: 14, weight: .medium))

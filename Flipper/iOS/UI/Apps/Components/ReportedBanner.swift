@@ -11,8 +11,8 @@ struct ReportedBanner: View {
     var body: some View {
         Banner(
             image: "Done",
-            title: "Successfully",
-            description: "App report has been sent"
+            title: "Готово",
+            description: "Жалоба на приложение отправлена"
         )
     }
 }

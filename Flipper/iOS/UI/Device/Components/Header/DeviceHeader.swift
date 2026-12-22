@@ -34,7 +34,7 @@ struct NoDeviceHeader: View {
                 .flipperState(.disabled)
 
             VStack(alignment: .center, spacing: 6) {
-                Text("No Device")
+                Text("Нет устройства")
                     .font(.system(size: 16, weight: .bold))
             }
         }

@@ -9,10 +9,10 @@ struct AppIssueView: View {
 
     var instruction: AttributedString {
         var text: AttributedString = """
-            1. Go to Issues on the main page of app repository.
-            2. Create your issue with New issue button.
-            (Try to describe the bug in detail with the playback steps. \
-            This will help the developer to fix it faster).
+            1. В репозитории приложения откройте Issues.
+            2. Нажмите New issue и опишите ошибку.
+            Укажите, как её повторить. Это поможет разработчику \
+            быстрее найти и исправить ошибку.
             """
 
         text.font = .system(size: 14)
@@ -32,8 +32,8 @@ struct AppIssueView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(
-                    "To report a bug, create an issue on GitHub or " +
-                    "contact the developer"
+                    "Опишите ошибку на GitHub или " +
+                    "свяжитесь с разработчиком"
                 )
                 .font(.system(size: 16))
 
@@ -50,7 +50,7 @@ struct AppIssueView: View {
 
                 UnderlinedURL(
                     image: "GitHub",
-                    label: "Go to Repository",
+                    label: "Открыть репозиторий",
                     url: application.current.links.github
                 )
             }
@@ -67,7 +67,7 @@ struct AppIssueView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Report Bug")
+                Title("Сообщить об ошибке")
             }
         }
     }

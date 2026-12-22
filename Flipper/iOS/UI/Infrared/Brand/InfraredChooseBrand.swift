@@ -39,7 +39,7 @@ extension InfraredView {
                     }
                     .searchable(
                         text: $predicate,
-                        prompt: "Brand Name"
+                        prompt: "Название марки"
                     )
                 }
             }
@@ -55,7 +55,7 @@ extension InfraredView {
                     }
                 }
                 PrincipalToolbarItems {
-                    Title("Select Brand", description: "Step 2 of 3")
+                    Title("Выберите марку", description: "Шаг 2 из 3")
                 }
             }
             .task {

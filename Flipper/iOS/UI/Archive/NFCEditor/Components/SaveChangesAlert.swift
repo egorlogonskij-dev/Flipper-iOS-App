@@ -10,11 +10,11 @@ extension NFCEditorView {
         var body: some View {
             VStack(spacing: 24) {
                 VStack(spacing: 4) {
-                    Text("Save Changes?")
+                    Text("Сохранить изменения?")
                         .font(.system(size: 14, weight: .bold))
                         .padding(.top, 5)
 
-                    Text("All unsaved changes will be lost")
+                    Text("Несохранённые изменения будут потеряны")
                         .font(.system(size: 14, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black40)
@@ -27,7 +27,7 @@ extension NFCEditorView {
                         isPresented = false
                         save()
                     } label: {
-                        Text("Save")
+                        Text("Сохранить")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundColor(.a2)
                     }
@@ -37,7 +37,7 @@ extension NFCEditorView {
                         isPresented = false
                         dontSave()
                     } label: {
-                        Text("Don't save")
+                        Text("Не сохранять")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundColor(.primary)
                     }
@@ -47,7 +47,7 @@ extension NFCEditorView {
                         isPresented = false
                         saveAs()
                     } label: {
-                        Text("Save Dump As...")
+                        Text("Сохранить дамп как…")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundColor(.primary)
                     }

@@ -7,8 +7,8 @@ struct RunsOnLatestFirmwareAlert: View {
 
     var message: AttributedString {
         var string = AttributedString(
-            "Connect your Flipper with the latest Release " +
-            "firmware version to install this app"
+            "Для установки подключите Flipper с последней " +
+            "версией прошивки из канала Release"
         )
         if let range = string.range(of: "Release") {
             string[range].foregroundColor = .sGreenUpdate
@@ -22,7 +22,7 @@ struct RunsOnLatestFirmwareAlert: View {
                 .padding(.top, 17)
 
             VStack(spacing: 4) {
-                Text("Runs on Latest Firmware Release")
+                Text("Нужна последняя версия прошивки")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(message)
@@ -37,7 +37,7 @@ struct RunsOnLatestFirmwareAlert: View {
                 selectedTab = .device
                 isPresented = false
             } label: {
-                Text("Go to Connection")
+                Text("Подключить Flipper")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

@@ -7,7 +7,7 @@ struct ImportedBanner: View {
         Banner(
             image: "Done",
             title: itemName,
-            description: "saved to Archive"
+            description: "сохранено в архиве"
         )
     }
 }

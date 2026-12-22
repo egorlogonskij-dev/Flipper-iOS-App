@@ -12,11 +12,11 @@ struct OutdatedMobileAlert: View {
                 .frame(width: 120, height: 72)
                 .padding(.top, 8)
 
-            Text("Outdated Mobile App Version")
+            Text("Приложение устарело")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 24)
 
-            Text("Update the app to the latest version to connect to Flipper")
+            Text("Для подключения к Flipper обновите приложение")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -26,7 +26,7 @@ struct OutdatedMobileAlert: View {
                 openURL(.appStore)
                 isPresented = false
             } label: {
-                Text("Go to App Store")
+                Text("Открыть App Store")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

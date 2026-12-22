@@ -7,9 +7,9 @@ struct UpdateButton: View {
 
     var title: String {
         switch state {
-        case .noUpdates: return "NO UPDATES"
-        case .versionUpdate: return "UPDATE"
-        case .channelUpdate: return "INSTALL"
+        case .noUpdates: return "НЕТ ОБНОВЛЕНИЙ"
+        case .versionUpdate: return "ОБНОВИТЬ"
+        case .channelUpdate: return "УСТАНОВИТЬ"
         }
     }
 
@@ -28,6 +28,9 @@ struct UpdateButton: View {
             HStack {
                 Spacer()
                 Text(title)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.68)
+                    .padding(.horizontal, 4)
                     .foregroundColor(.white)
                     .font(.born2bSportyV2(size: 40))
                 Spacer()

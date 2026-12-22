@@ -84,13 +84,13 @@ extension AppView {
         var message: String {
             switch status {
             case .ready:
-                return "Runs on latest firmware Release"
+                return "Работает на последней прошивке Release"
             case .building:
-                return "App is rebuilding..."
+                return "Идёт сборка приложения…"
             case .unsupported:
-                return "Outdated app"
+                return "Приложение устарело"
             case .outdatedDevice, .unsupportedSDK:
-                return "To install, update firmware from Release Channel"
+                return "Обновите прошивку из канала Release"
             }
         }
 

@@ -46,7 +46,7 @@ struct ReportBugView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Report Bug")
+                Title("Сообщить об ошибке")
             }
         }
     }

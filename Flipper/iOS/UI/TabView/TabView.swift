@@ -11,8 +11,6 @@ struct TabView: View {
     @Binding var selected: Tab
     var extraAction: () -> Void
 
-    @AppStorage(.hasReaderLog) var hasReaderLog = false
-
     var hasAppUpdates: Bool {
         applications.outdatedCount > 0
     }
@@ -70,7 +68,7 @@ struct TabView: View {
 
                 TabViewItem(
                     image: archiveImage,
-                    name: "Archive",
+                    name: "Архив",
                     isSelected: selected == .archive
                 ) {
                     handleTap(on: .archive)
@@ -81,7 +79,7 @@ struct TabView: View {
 
                 TabViewItem(
                     image: appsImage,
-                    name: "Apps",
+                    name: "Приложения",
                     isSelected: selected == .apps
                 ) {
                     handleTap(on: .apps)
@@ -95,7 +93,7 @@ struct TabView: View {
 
                 TabViewItem(
                     image: hubImage,
-                    name: "Tools",
+                    name: "Инструменты",
                     isSelected: selected == .hub
                 ) {
                     handleTap(on: .hub)
@@ -117,18 +115,18 @@ struct TabView: View {
 private extension TabView {
     var deviceTabName: String {
         switch device.status {
-        case .noDevice: return "No Device"
-        case .unsupported: return "Unsupported"
-        case .outdatedMobile: return "Outdated App"
-        case .connecting: return "Connecting..."
-        case .connected: return "Connected"
+        case .noDevice: return "Нет устройства"
+        case .unsupported: return "Не поддерживается"
+        case .outdatedMobile: return "Нужно обновить"
+        case .connecting: return "Подключение…"
+        case .connected: return "Подключено"
         // TODO: Think about .notConnected state
-        case .disconnected: return "Not Connected"
-        case .synchronizing: return "Syncing \(synchronization.progress.value)%"
-        case .synchronized: return "Synced!"
-        case .updating: return "Connecting..."
-        case .invalidPairing: return "Pairing Failed"
-        case .pairingFailed: return "Pairing Failed"
+        case .disconnected: return "Нет связи"
+        case .synchronizing: return "Синхр. \(synchronization.progress.value)%"
+        case .synchronized: return "Готово!"
+        case .updating: return "Подключение…"
+        case .invalidPairing: return "Сбой сопряжения"
+        case .pairingFailed: return "Сбой сопряжения"
         }
     }
 }
@@ -206,11 +204,6 @@ private extension TabView {
         .init(
             Image(hubImageName)
                 .renderingMode(.template)
-                .overlay(alignment: .topLeading) {
-                    if hasReaderLog {
-                        Badge(offset: 30)
-                    }
-                }
         )
     }
 

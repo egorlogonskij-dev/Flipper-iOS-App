@@ -58,9 +58,8 @@ public struct LockScreenBanner: View {
                 VStack(spacing: 8) {
                     Image("UpdateStartedActivity")
                     Text(
-                        "Flipper is updating in offline mode. " +
-                        "Check the device \nscreen for info and " +
-                        "wait for reconnect."
+                        "Flipper обновляется автономно." +
+                        "\nДождитесь повторного подключения."
                     )
                     .font(.system(size: 12, weight: .medium))
                     .lineLimit(2, reservesSpace: true)
@@ -74,7 +73,7 @@ public struct LockScreenBanner: View {
             var body: some View {
                 VStack(spacing: 8) {
                     Image("UpdateCanceledActivity")
-                    Text("Update Aborted")
+                    Text("Обновление прервано")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.sRed)
                 }
@@ -85,7 +84,7 @@ public struct LockScreenBanner: View {
             var body: some View {
                 VStack(spacing: 8) {
                     Image("UpdateSuccessActivity")
-                    Text("Update Successful")
+                    Text("Обновление завершено")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.sGreenUpdate)
                 }
@@ -96,7 +95,7 @@ public struct LockScreenBanner: View {
             var body: some View {
                 VStack(spacing: 8) {
                     Image("UpdateFailedActivity")
-                    Text("Update Failed")
+                    Text("Не удалось обновить")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.sRed)
                 }

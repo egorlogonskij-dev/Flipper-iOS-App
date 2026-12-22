@@ -24,22 +24,22 @@ extension ReportBugView {
         }
 
         var titlePlaceholder: String {
-            "Describe your bug in one sentence"
+            "Опишите ошибку одним предложением"
         }
 
         var descriptionPlaceholder: String {
             """
-            Describe your bug in details, with the playback steps, \
-            expected result and your actual result.
+            Опишите, как повторить ошибку, что вы ожидали и что \
+            произошло на самом деле.
 
-            For example:
-             1. Open App
-             2. Connect Flipper
-             3. Go to the Archive
-             4. Go to Sub-GHz category
+            Например, я выполняю следующие действия.
+             1. Открываю приложение.
+             2. Подключаю Flipper.
+             3. Открываю архив.
+             4. Перехожу в раздел Sub-GHz.
 
-            Expected result: I see my Sub-GHz keys
-            Actual result: App crashes
+            Ожидаю увидеть свои ключи Sub-GHz.
+            Вместо этого приложение закрывается.
             """
         }
 
@@ -57,7 +57,7 @@ extension ReportBugView {
 
         var titleView: some View {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Title")
+                Text("Заголовок")
                     .font(.system(size: 16, weight: .bold))
 
                 ZStack(alignment: .leading) {
@@ -81,7 +81,7 @@ extension ReportBugView {
 
         var descriptionView: some View {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Description")
+                Text("Описание")
                     .font(.system(size: 16, weight: .bold))
 
                 ZStack(alignment: .topLeading) {
@@ -111,7 +111,7 @@ extension ReportBugView {
                     description: description,
                     attachLogs: attachLogs))
             } label: {
-                Text("Submit")
+                Text("Отправить")
                     .font(.system(size: 16, weight: .bold))
                     .frame(height: 47)
                     .frame(maxWidth: .infinity)
@@ -131,7 +131,7 @@ extension ReportBugView {
 
                             descriptionView
 
-                            Toggle("Add logs", isOn: $attachLogs)
+                            Toggle("Приложить журналы", isOn: $attachLogs)
                                 .tint(.a1)
                         }
                         .padding(14)

@@ -13,6 +13,7 @@ struct TabViewItem: View {
 
                 Text(name)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .font(.system(size: 10, weight: .bold))
             }
             .padding(.horizontal, 7)

@@ -3,9 +3,9 @@ import SwiftUI
 struct RemoteControlCard: View {
     var body: some View {
         NavigationCard(
-            name: "Remote Control",
+            name: "Управление",
             description:
-                "Control your Flipper Zero remotely via mobile phone",
+                "Управляйте Flipper Zero с телефона",
             image: "HubRemoteControl"
         )
     }

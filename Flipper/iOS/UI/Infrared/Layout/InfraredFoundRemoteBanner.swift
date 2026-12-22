@@ -5,8 +5,8 @@ extension InfraredView {
         var body: some View {
             Banner(
                 image: "Done",
-                title: "Remote Found",
-                description: "This remote should match your device"
+                title: "Пульт найден",
+                description: "Этот пульт должен подойти к вашему устройству"
             )
         }
     }

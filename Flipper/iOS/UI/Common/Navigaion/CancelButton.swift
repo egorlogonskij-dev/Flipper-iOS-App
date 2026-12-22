@@ -5,7 +5,7 @@ struct CancelButton: View {
 
     var body: some View {
         NavBarButton(action: action) {
-            Text("Cancel")
+            Text("Отмена")
                 .font(.system(size: 14, weight: .medium))
                 .padding(.horizontal, 8)
         }
@@ -17,7 +17,7 @@ struct CancelSearchButton: View {
 
     var body: some View {
         NavBarButton(action: action) {
-            Text("Cancel")
+            Text("Отмена")
                 .font(.system(size: 17))
         }
     }

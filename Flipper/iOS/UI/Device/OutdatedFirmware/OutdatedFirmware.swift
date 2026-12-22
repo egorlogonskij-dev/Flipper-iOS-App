@@ -8,14 +8,14 @@ struct OutdatedFirmwareCard: View {
             VStack(spacing: 0) {
                 Image("OutdatedFirmware")
 
-                Text("Outdated Firmware Version")
+                Text("Устаревшая прошивка")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
 
                 Text(
-                    "Firmware version on your Flipper is not supported. " +
-                    "Please update it via PC."
+                    "Эта версия прошивки Flipper не поддерживается. " +
+                    "Обновите её с компьютера."
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
@@ -25,7 +25,7 @@ struct OutdatedFirmwareCard: View {
                 Button {
                     openURL(.helpToInstallFirmware)
                 } label: {
-                    Text("How to update Flipper")
+                    Text("Как обновить Flipper")
                         .underline()
                 }
                 .font(.system(size: 14, weight: .medium))

@@ -8,11 +8,11 @@ struct LowBatteryAlert: View {
             Image("LowBattery")
                 .padding(.top, 8)
 
-            Text("Low Battery on Flipper")
+            Text("Низкий заряд Flipper")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 24)
 
-            Text("Charge Flipper to 10% before installing the update")
+            Text("Перед обновлением зарядите Flipper хотя бы до 10 %")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -22,7 +22,7 @@ struct LowBatteryAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

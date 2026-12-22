@@ -8,11 +8,11 @@ public struct UpdateProgressDescription: View {
     var description: String {
         switch state {
         case .downloading:
-            return "Downloading from update server..."
+            return "Скачивание с сервера…"
         case .preparing:
-            return "Preparing for update..."
+            return "Подготовка к обновлению…"
         case .uploading:
-            return "Uploading firmware to Flipper..."
+            return "Передача прошивки на Flipper…"
         }
     }
 

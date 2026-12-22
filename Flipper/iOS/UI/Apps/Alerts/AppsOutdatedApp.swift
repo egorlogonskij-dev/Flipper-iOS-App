@@ -19,12 +19,12 @@ struct AppsOutdatedAppAlert: View {
             .padding(.top, 24)
 
             VStack(spacing: 4) {
-                Text("Outdated App")
+                Text("Приложение устарело")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(
-                    "Contact the developer on GitHub to request " +
-                    "further app support"
+                    "Свяжитесь с разработчиком на GitHub и попросите " +
+                    "обновить приложение"
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
@@ -39,7 +39,7 @@ struct AppsOutdatedAppAlert: View {
                 HStack(spacing: 8) {
                     Image("GitHubButton")
 
-                    Text("Go To GitHub")
+                    Text("Открыть GitHub")
                         .underline()
                         .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.white)

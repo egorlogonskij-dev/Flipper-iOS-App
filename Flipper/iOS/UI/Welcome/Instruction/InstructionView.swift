@@ -5,8 +5,8 @@ struct InstructionView: View {
         VStack(spacing: 0) {
             Text(
                 """
-                Turn On Bluetooth on
-                your Flipper
+                Включите Bluetooth
+                на Flipper
                 """)
                 .font(.system(size: 24, weight: .bold))
                 .multilineTextAlignment(.center)
@@ -28,37 +28,39 @@ struct InstructionView: View {
                 ConnectionView()
                     .customBackground(Color.background)
             } label: {
-                Text("Connect")
+                Text("Подключить")
                     .font(.system(size: 16, weight: .bold))
                     .roundedButtonStyle(height: 51, maxWidth: .infinity)
             }
             .padding(.horizontal, 18)
 
             VStack(spacing: 8) {
-                Text("By pressing Connect, you agree with our")
+                Text("Нажимая «Подключить», вы принимаете")
                     .foregroundColor(.black30)
 
-                HStack {
+                VStack(spacing: 3) {
                     Button {
                         openTermsOfService()
                     } label: {
-                        Text("Terms of Service")
+                        Text("Условия использования")
                             .underline()
                     }
 
-                    Text("and")
+                    Text("и")
                         .foregroundColor(.black30)
 
                     Button {
                         openPrivacyPolicy()
                     } label: {
-                        Text("Privacy Policy")
+                        Text("Политику конфиденциальности")
                             .underline()
                     }
                 }
-                .font(.system(size: 16, weight: .medium))
+                .font(.system(size: 14, weight: .medium))
             }
-            .padding(.top, 18)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 14)
+            .padding(.top, 12)
             .padding(.bottom, 12)
         }
     }

@@ -9,13 +9,13 @@ struct ScanTimeoutView: View {
 
             Image("NoDeviceFoundIssue")
 
-            Text("Flipper Devices Not Found")
+            Text("Устройства Flipper не найдены")
                 .font(.system(size: 16, weight: .medium))
 
             Text(
                 """
-                Check Bluetooth connection
-                on your Flipper and retry
+                Проверьте Bluetooth на Flipper
+                и повторите попытку
                 """
             )
             .multilineTextAlignment(.center)
@@ -25,7 +25,7 @@ struct ScanTimeoutView: View {
             Button {
                 retry()
             } label: {
-                Text("Retry")
+                Text("Повторить")
                     .roundedButtonStyle()
             }
             .padding(.top, 12)

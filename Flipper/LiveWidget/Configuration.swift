@@ -2,15 +2,15 @@ import WidgetKit
 import AppIntents
 
 struct ConfigurationAppIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource { "Configuration" }
-    static var description: IntentDescription { "This is an example widget." }
+    static var title: LocalizedStringResource { "Настройка" }
+    static var description: IntentDescription { "Выберите ключ из архива." }
 
     enum Kind {
         case sendable
         case emulatable
     }
 
-    @Parameter(title: "Archive Key", default: .none)
+    @Parameter(title: "Ключ из архива", default: .none)
     var entity: KeyEntity
 
     init() {

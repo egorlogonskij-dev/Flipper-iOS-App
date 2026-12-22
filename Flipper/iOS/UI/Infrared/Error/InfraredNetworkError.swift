@@ -22,11 +22,11 @@ extension InfraredNetworkError {
                 VStack(spacing: 4) {
                     Image("ServerError")
 
-                    Text("No Server Connection")
+                    Text("Сервер недоступен")
                         .font(.system(size: 12, weight: .bold))
                         .multilineTextAlignment(.center)
 
-                    Text("Can't access remotes library")
+                    Text("Не удалось открыть библиотеку пультов")
                         .font(.system(size: 12, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black40)
@@ -35,7 +35,7 @@ extension InfraredNetworkError {
                 Button {
                     retry()
                 } label: {
-                    Text("Retry")
+                    Text("Повторить")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.a2)
                 }
@@ -51,11 +51,11 @@ extension InfraredNetworkError {
                 VStack(spacing: 4) {
                     Image("NoInternet")
 
-                    Text("No Internet Connection")
+                    Text("Нет интернета")
                         .font(.system(size: 12, weight: .bold))
                         .multilineTextAlignment(.center)
 
-                    Text("Turn on mobile data or Wi-Fi to add remote")
+                    Text("Включите мобильные данные или Wi-Fi")
                         .font(.system(size: 12, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black40)
@@ -64,7 +64,7 @@ extension InfraredNetworkError {
                 Button {
                     retry()
                 } label: {
-                    Text("Retry")
+                    Text("Повторить")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.a2)
                 }

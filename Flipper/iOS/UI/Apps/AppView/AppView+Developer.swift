@@ -10,7 +10,7 @@ extension AppView {
 
         struct Title: View {
             var body: some View {
-                Text("Developer")
+                Text("Разработчик")
                     .font(.system(size: 18, weight: .bold))
             }
         }
@@ -19,9 +19,13 @@ extension AppView {
             VStack(alignment: .leading, spacing: 12) {
                 Title()
 
-                UnderlinedURL(image: "GitHub", label: "Repository", url: github)
+                UnderlinedURL(
+                    image: "GitHub",
+                    label: "Репозиторий",
+                    url: github
+                )
 
-                UnderlinedURL(image: "GitHub", label: "Manifest", url: manifest)
+                UnderlinedURL(image: "GitHub", label: "Манифест", url: manifest)
             }
         }
     }

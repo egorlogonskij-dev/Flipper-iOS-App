@@ -12,17 +12,17 @@ struct PauseSyncToUpdateAlert: View {
     }
 
     var messageAction: String {
-        isSameChannel ? "update to" : "install"
+        isSameChannel ? "обновить прошивку до" : "установить прошивку"
     }
 
     var buttonAction: String {
-        isSameChannel ? "Update" : "Install"
+        isSameChannel ? "Обновить" : "Установить"
     }
 
     var message: AttributedString {
         var message = AttributedString(
-            "Cannot \(messageAction) to \(availableVersion) during " +
-            "synchronization. Wait for sync to finish or pause it.")
+            "Нельзя \(messageAction) \(availableVersion) во время " +
+            "синхронизации. Дождитесь окончания или нажмите паузу.")
         if let range = message.range(of: "\(availableVersion)") {
             message[range].foregroundColor = availableVersion.color
         }
@@ -32,7 +32,7 @@ struct PauseSyncToUpdateAlert: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 4) {
-                Text("Pause Synchronization?")
+                Text("Приостановить синхронизацию?")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(message)
@@ -45,8 +45,8 @@ struct PauseSyncToUpdateAlert: View {
 
             AlertButtons(
                 isPresented: $isPresented,
-                text: "Pause & \(buttonAction)",
-                cancel: "Cancel"
+                text: "Приостановить и \(buttonAction.lowercased())",
+                cancel: "Отмена"
             ) {
                 onAction()
             }

@@ -19,18 +19,18 @@ struct ConfirmHideAppAlert: View {
             .padding(.top, 24)
 
             VStack(spacing: 4) {
-                Text("Hide this App?")
+                Text("Скрыть приложение?")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("You won’t see this app again")
+                Text("Приложение больше не будет отображаться")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
             }
 
             AlertButtons(
                 isPresented: $isPresented,
-                text: "Hide",
-                cancel: "Cancel",
+                text: "Скрыть",
+                cancel: "Отмена",
                 isDestructive: true
             ) {
                 onAction()

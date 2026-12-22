@@ -5,7 +5,7 @@ struct TemplateButton: View {
         ZStack {
             HStack {
                 Spacer()
-                Text("Emulate")
+                Text("Эмулировать")
                     .font(.born2bSportyV2(size: 23))
                 Spacer()
             }

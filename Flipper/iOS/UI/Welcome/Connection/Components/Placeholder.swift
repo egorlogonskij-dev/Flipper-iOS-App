@@ -12,7 +12,7 @@ struct ConnectPlaceholderView: View {
                 Image("DevicePlaceholder")
             }
             .frame(width: 208)
-            Text("Turn On Bluetooth on your Flipper")
+            Text("Включите Bluetooth на Flipper")
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.black40)
             Spacer()

@@ -4,8 +4,8 @@ struct AppsNotCompatibleFirmware: View {
     @AppStorage(.selectedTab) var selectedTab: TabView.Tab = .device
 
     var description: AttributedString {
-        var string: AttributedString = "To access Apps, install the latest " +
-            "firmware version from Release Channel on your Flipper"
+        var string: AttributedString = "Для каталога установите на Flipper " +
+            "последнюю версию прошивки из канала Release"
 
         if let range = string.range(of: "Release") {
             string[range].foregroundColor = .sGreenUpdate
@@ -17,7 +17,7 @@ struct AppsNotCompatibleFirmware: View {
     var body: some View {
         VStack(spacing: 12) {
             VStack(spacing: 4) {
-                Text("Not Compatible with your Firmware")
+                Text("Несовместимо с вашей прошивкой")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(description)
@@ -28,7 +28,7 @@ struct AppsNotCompatibleFirmware: View {
             Button {
                 selectedTab = .device
             } label: {
-                Text("Go to Firmware Update")
+                Text("Перейти к обновлению")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.a2)
             }

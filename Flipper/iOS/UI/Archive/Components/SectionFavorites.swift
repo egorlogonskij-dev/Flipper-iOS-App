@@ -10,7 +10,7 @@ extension ArchiveView {
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Favorites")
+                    Text("Избранное")
                         .font(.system(size: 16, weight: .bold))
                     Image("StarFilled")
                         .resizable()

@@ -29,7 +29,7 @@ struct EditInfoView: View {
             }
 
             PrincipalToolbarItems {
-                Title("Editing", description: current.name.value)
+                Title("Редактирование", description: current.name.value)
             }
 
             TrailingToolbarItems {

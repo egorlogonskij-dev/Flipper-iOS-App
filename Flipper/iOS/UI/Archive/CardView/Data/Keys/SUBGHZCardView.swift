@@ -7,11 +7,11 @@ struct SUBGHZCardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             PropertyView(
-                name: "Protocol:",
-                value: "\(item.proto) \(item.bit) bit")
+                name: "Протокол:",
+                value: "\(item.proto) \(item.bit) бит")
             PropertyView(
-                name: "Key:",
-                value: item.isRaw ? "Raw Data" : item.key
+                name: "Ключ:",
+                value: item.isRaw ? "Необработанные данные" : item.key
             )
         }
     }

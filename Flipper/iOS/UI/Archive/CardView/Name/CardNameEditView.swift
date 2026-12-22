@@ -13,15 +13,15 @@ extension CardView {
         var body: some View {
             VStack(alignment: .leading, spacing: 18) {
                 UTextField(
-                    title: "Name:",
-                    placeholder: "Key_name",
+                    title: "Имя:",
+                    placeholder: "Имя_ключа",
                     text: $item.name.value,
                     focusedField: $focusedField
                 )
                 .font(.system(size: 14, weight: .medium))
 
                 UTextField(
-                    title: "Note:",
+                    title: "Заметка:",
                     placeholder: "",
                     text: $item.note,
                     focusedField: $focusedField

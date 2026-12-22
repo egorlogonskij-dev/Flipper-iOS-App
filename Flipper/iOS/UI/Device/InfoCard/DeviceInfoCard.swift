@@ -40,7 +40,7 @@ struct DeviceInfoCard: View {
     var firmwareVersion: String? {
         guard isConnected else { return nil }
         guard let info = device.flipper?.information else { return nil }
-        return info.firmwareVersion?.description ?? "invalid"
+        return info.firmwareVersion?.description ?? "Нет данных"
     }
 
     var firmwareVersionColor: Color {
@@ -96,7 +96,7 @@ struct DeviceInfoCard: View {
         Card {
             VStack(spacing: 0) {
                 HStack {
-                    Text("Device Info")
+                    Text("Об устройстве")
                         .font(.system(size: 16, weight: .bold))
                     Spacer()
                     Image("ChevronRight")
@@ -110,8 +110,8 @@ struct DeviceInfoCard: View {
                     VStack(spacing: 14) {
                         Spinner()
                         Text(
-                            "Waiting for Flipper to finish update.\n" +
-                            "Reconnecting..."
+                            "Ждём завершения обновления Flipper.\n" +
+                            "Повторное подключение…"
                         )
                         .multilineTextAlignment(.center)
                         .font(.system(size: 14, weight: .medium))
@@ -122,7 +122,7 @@ struct DeviceInfoCard: View {
                 } else if isDisconnected || isNoDevice {
                     VStack(spacing: 2) {
                         Image("InfoNoDevice")
-                        Text("Connect to Flipper to see device info")
+                        Text("Подключите Flipper для просмотра сведений")
                             .font(.system(size: 14, weight: .medium))
                             .foregroundColor(.black30)
                     }
@@ -130,21 +130,21 @@ struct DeviceInfoCard: View {
                 } else {
                     VStack(spacing: 12) {
                         CardRow(
-                            name: "Firmware Version",
+                            name: "Версия прошивки",
                             value: firmwareVersion
                         )
                         .foregroundColor(firmwareVersionColor)
                         .padding(.horizontal, 12)
                         Divider()
                         CardRow(
-                            name: "Build Date",
+                            name: "Дата сборки",
                             value: firmwareBuild
                         )
                         .padding(.horizontal, 12)
 
                         Divider()
                         CardRow(
-                            name: "SD Card (Used/Total)",
+                            name: "SD-карта (занято/всего)",
                             value: externalSpace
                         )
                         .padding(.horizontal, 12)

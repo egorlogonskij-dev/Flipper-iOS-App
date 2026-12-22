@@ -8,11 +8,11 @@ struct AppsNoInternetView: View {
             VStack(spacing: 4) {
                 Image("NoInternet")
 
-                Text("No Internet Connection")
+                Text("Нет интернета")
                     .font(.system(size: 12, weight: .bold))
                     .multilineTextAlignment(.center)
 
-                Text("Turn on mobile data or Wi-Fi to access Apps")
+                Text("Для каталога включите мобильные данные или Wi-Fi")
                     .font(.system(size: 12, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black40)
@@ -21,7 +21,7 @@ struct AppsNoInternetView: View {
             Button {
                 retry()
             } label: {
-                Text("Retry")
+                Text("Повторить")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.a2)
             }

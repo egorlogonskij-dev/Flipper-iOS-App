@@ -5,9 +5,9 @@ import WidgetKit
 import SwiftUI
 
 struct EmulateIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource { "Emulate Key" }
+    static var title: LocalizedStringResource { "Эмулировать ключ" }
 
-    @Parameter(title: "Archive Key")
+    @Parameter(title: "Ключ из архива")
     var entity: KeyEntity
 
     init() {

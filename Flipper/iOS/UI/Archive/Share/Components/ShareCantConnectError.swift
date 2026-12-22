@@ -9,15 +9,15 @@ extension ShareView {
                 Image("SharingCantConnect")
                     .resizable()
                     .frame(width: 84, height: 48)
-                Text("Can't Connect to the Server")
+                Text("Сервер недоступен")
                     .font(.system(size: 14, weight: .medium))
-                Text("Unable to share this link")
+                Text("Не удалось поделиться ссылкой")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.black40)
                 Button {
                     action()
                 } label: {
-                    Text("Retry")
+                    Text("Повторить")
                         .font(.system(size: 16, weight: .medium))
                 }
             }

@@ -7,7 +7,7 @@ extension ArchiveItem.Kind {
         case .subghz: return "Sub-GHz"
         case .rfid: return "RFID 125"
         case .nfc: return "NFC"
-        case .infrared: return "Infrared"
+        case .infrared: return "ИК-пульты"
         case .ibutton: return "iButton"
         }
     }

@@ -28,7 +28,7 @@ extension AppView {
 
         struct Title: View {
             var body: some View {
-                Text("Changelog")
+                Text("История изменений")
                     .font(.system(size: 18, weight: .bold))
             }
         }
@@ -48,7 +48,7 @@ extension AppView {
                     Button {
                         showMore.toggle()
                     } label: {
-                        Text(showMore ? "Less" : "More")
+                        Text(showMore ? "Свернуть" : "Ещё")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(.black30)
                     }

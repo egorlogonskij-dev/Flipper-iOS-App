@@ -7,12 +7,12 @@ struct PauseSyncAlert: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 4) {
-                Text("Pause Synchronization?")
+                Text("Приостановить синхронизацию?")
                     .font(.system(size: 14, weight: .bold))
 
                 Text(
-                    "This feature can't be used during device " +
-                    "synchronization. Wait for sync to finish or pause it."
+                    "Эта функция недоступна во время " +
+                    "синхронизации. Дождитесь окончания или нажмите паузу."
                 )
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
@@ -23,8 +23,8 @@ struct PauseSyncAlert: View {
 
             AlertButtons(
                 isPresented: $isPresented,
-                text: "Pause & Proceed",
-                cancel: "Cancel"
+                text: "Приостановить и продолжить",
+                cancel: "Отмена"
             ) {
                 onAction()
             }

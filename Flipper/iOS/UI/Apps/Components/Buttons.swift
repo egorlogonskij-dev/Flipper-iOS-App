@@ -22,7 +22,7 @@ struct UpdateAllAppButton: View {
             action()
         } label: {
             HStack {
-                Text("UPDATE ALL")
+                Text("ОБНОВИТЬ ВСЕ")
                     .foregroundColor(.sGreenUpdate)
                     .font(.born2bSportyV2(size: 18))
 
@@ -74,7 +74,7 @@ struct InstallAppButton: View {
 
     var body: some View {
         AppActionButton(
-            title: "INSTALL",
+            title: "УСТАНОВИТЬ",
             color: .a1,
             progress: 1,
             action: action
@@ -87,7 +87,7 @@ struct UpdateAppButton: View {
 
     var body: some View {
         AppActionButton(
-            title: "UPDATE",
+            title: "ОБНОВИТЬ",
             color: .sGreenUpdate,
             progress: 1,
             action: action
@@ -100,7 +100,7 @@ struct InstalledAppButton: View {
 
     var body: some View {
         AppActionButton(
-            title: "INSTALLED",
+            title: "УСТАНОВЛЕНО",
             color: .black20,
             progress: 1,
             action: action
@@ -136,7 +136,7 @@ struct OpenAppButton: View {
 
     var body: some View {
         AppActionButton(
-            title: "OPEN",
+            title: "ОТКРЫТЬ",
             color: .accentColor,
             progress: 1,
             action: action
@@ -159,7 +159,10 @@ struct OpeningAppButton: View {
             let lineWidth: Double = proxy.size.height < 40 ? 2 : 3
 
             HStack {
-                Text("OPENING...")
+                Text("ОТКРЫВАЕМ…")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.68)
+                    .padding(.horizontal, 4)
                     .foregroundColor(color)
             }
             .frame(maxWidth: .infinity)
@@ -198,6 +201,9 @@ struct AppActionButton: View {
             GeometryReader { proxy in
                 HStack {
                     Text(title)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.68)
+                        .padding(.horizontal, 4)
                         .foregroundColor(isEnabled ? color : .black20)
                 }
                 .frame(maxWidth: .infinity)

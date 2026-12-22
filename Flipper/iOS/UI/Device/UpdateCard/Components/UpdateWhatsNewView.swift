@@ -13,7 +13,7 @@ struct UpdateWhatsNewView: View {
             NavBar(
                 principal: {
                     VStack(spacing: 0) {
-                        Text("What’s New")
+                        Text("Что нового")
                             .font(.system(size: 18, weight: .bold))
 
                         Text(firmware.version.description)

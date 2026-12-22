@@ -7,8 +7,8 @@ struct NotificationsEnabledBanner: View {
     var body: some View {
         Banner(
             image: "Done",
-            title: "Notifications enabled",
-            description: "You will be notified about firmware releases"
+            title: "Уведомления включены",
+            description: "Вы будете получать уведомления о новых прошивках"
         )
     }
 }

@@ -13,7 +13,7 @@ struct SelectChannelPopup: View {
                     ChannelMenuRow(
                         title: "Release",
                         color: .release,
-                        description: "Stable release (recommended)",
+                        description: "Стабильная версия (рекомендуется)",
                         onPress: { onChannelSelected(.release) }
                     )
                     .padding(12)
@@ -22,9 +22,9 @@ struct SelectChannelPopup: View {
                         .padding(0)
 
                     ChannelMenuRow(
-                        title: "Release-Candidate",
+                        title: "Кандидат в релиз",
                         color: .candidate,
-                        description: "Pre-release under testing",
+                        description: "Предварительная версия на тестировании",
                         onPress: { onChannelSelected(.candidate) }
                     )
                     .padding(12)
@@ -33,9 +33,9 @@ struct SelectChannelPopup: View {
                         .padding(0)
 
                     ChannelMenuRow(
-                        title: "Development",
+                        title: "В разработке",
                         color: .development,
-                        description: "Daily unstable build, lots of bugs",
+                        description: "Ежедневная сборка, возможны ошибки",
                         onPress: { onChannelSelected(.development) }
                     )
                     .padding(12)
@@ -44,9 +44,9 @@ struct SelectChannelPopup: View {
                         .padding(0)
 
                     ChannelMenuRow(
-                        title: "Custom",
+                        title: "Своя",
                         color: .custom,
-                        description: "Upload file with custom firmware",
+                        description: "Выбрать файл своей прошивки",
                         onPress: { onChannelSelected(.custom) }
                     )
                     .padding(12)

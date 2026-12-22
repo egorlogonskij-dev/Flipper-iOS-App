@@ -31,7 +31,7 @@ struct AllAppsView: View {
                             .padding(.top, 32)
                     } else {
                         HStack {
-                            Text("All Apps")
+                            Text("Все")
                                 .font(.system(size: 18, weight: .bold))
                                 .foregroundColor(.primary)
 

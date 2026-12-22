@@ -31,7 +31,7 @@ struct NFCEditorView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Header(
-                    title: "Edit Dump",
+                    title: "Изменить дамп",
                     description: item.name.value,
                     onCancel: {
                         cancel()

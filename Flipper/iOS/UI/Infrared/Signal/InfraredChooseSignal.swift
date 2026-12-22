@@ -73,7 +73,7 @@ extension InfraredView {
                     }
                 }
                 PrincipalToolbarItems {
-                    Title("Set Up Remote", description: "Step 3 of 3")
+                    Title("Настройте пульт", description: "Шаг 3 из 3")
                 }
             }
             .sheet(

@@ -10,11 +10,11 @@ struct OutdatedVersionAlert: View {
                 .frame(width: 82, height: 82)
                 .padding(.top, 8)
 
-            Text("Outdated Firmware Version")
+            Text("Устаревшая прошивка")
                 .font(.system(size: 14, weight: .bold))
                 .padding(.top, 24)
 
-            Text("Update Flipper firmware to use this feature")
+            Text("Для этой функции обновите прошивку Flipper")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -23,7 +23,7 @@ struct OutdatedVersionAlert: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

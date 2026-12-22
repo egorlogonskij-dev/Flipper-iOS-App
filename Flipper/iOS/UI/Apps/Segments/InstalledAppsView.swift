@@ -27,7 +27,7 @@ struct InstalledAppsView: View {
     struct NetworkIssue: View {
         var body: some View {
             VStack(alignment: .center) {
-                Text("Unable to browse apps due to network issues")
+                Text("Из-за проблем с сетью каталог недоступен")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.sRed)
             }
@@ -106,7 +106,7 @@ struct InstalledAppsView: View {
 
     struct NoApps: View {
         var body: some View {
-            Text("You haven't installed any apps yet")
+            Text("У вас пока нет установленных приложений")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -119,10 +119,10 @@ struct InstalledAppsView: View {
                 Image("AppAlertNotConnected")
 
                 VStack(spacing: 4) {
-                    Text("Flipper Not Connected")
+                    Text("Flipper не подключён")
                         .font(.system(size: 14, weight: .bold))
 
-                    Text("Connect your Flipper to see the installed apps")
+                    Text("Для просмотра приложений подключите Flipper")
                         .font(.system(size: 14, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black40)

@@ -4,22 +4,23 @@ import Foundation
 
 @available(iOS 16, *)
 struct SendArchivedItem: AppIntent {
-    static let title: LocalizedStringResource = "Emulate/Send archived item"
+    static let title: LocalizedStringResource =
+        "Отправка или эмуляция из архива"
     static let description: IntentDescription = .init(
-        "Use your flipper to send or emulate an item from your archive.",
-        categoryName: "Archive"
+        "Отправьте или эмулируйте элемент архива с помощью Flipper.",
+        categoryName: "Архив"
     )
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Emulate/Send \(\.$archivedItem)")
+        Summary("Эмулировать или отправить \(\.$archivedItem)")
     }
 
     private let dependencies = Dependencies.shared
 
     @Parameter(
-        title: "Archived item",
-        description: "An item archived on your Flipper.",
-        requestValueDialog: "Pick an item to Emulate/Send"
+        title: "Элемент архива",
+        description: "Элемент из архива Flipper.",
+        requestValueDialog: "Выберите элемент для эмуляции или отправки"
     )
     var archivedItem: ArchivedItemEntity
 
@@ -28,15 +29,15 @@ struct SendArchivedItem: AppIntent {
             where: { $0.id.description == archivedItem.id }
         ) else {
             return .result(dialog:
-                "\(archivedItem.name) not found in your Flipper archive."
+                "В архиве Flipper нет элемента «\(archivedItem.name)»."
             )
         }
 
         guard await dependencies.device.status == .connected else {
             return .result(dialog:
                 """
-                Unable to connect to Flipper. Make sure Bluetooth is \
-                enabled both on this phone and on your Flipper.
+                Нет связи с Flipper. Проверьте, включён ли Bluetooth \
+                на телефоне и на Flipper.
                 """
             )
         }
@@ -46,15 +47,15 @@ struct SendArchivedItem: AppIntent {
 
         guard await dependencies.emulate.state != .locked else {
             return .result(dialog:
-                "Flipper is busy. Please exit any running app and try again."
+                "Flipper занят. Закройте приложение на нём и повторите попытку."
             )
         }
 
         if [.rfid, .nfc, .ibutton].contains(item.kind) {
-            return .result(dialog: "Started \(archivedItem.name) emulation.")
+            return .result(dialog: "Начата эмуляция «\(archivedItem.name)».")
         }
 
         await dependencies.emulate.stopEmulate()
-        return .result(dialog: "\(archivedItem.name) successfully sent.")
+        return .result(dialog: "Отправлено «\(archivedItem.name)».")
     }
 }

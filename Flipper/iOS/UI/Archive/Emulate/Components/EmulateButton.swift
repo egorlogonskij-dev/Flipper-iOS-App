@@ -13,8 +13,8 @@ extension EmulateView {
 
         var text: String {
             isEmulating
-                ? "Emulating..."
-                : "Emulate"
+                ? "Эмуляция…"
+                : "Эмулировать"
         }
 
         var buttonColor: Color {

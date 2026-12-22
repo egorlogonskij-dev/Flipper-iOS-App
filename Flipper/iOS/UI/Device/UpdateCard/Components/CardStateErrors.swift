@@ -8,10 +8,10 @@ extension DeviceUpdateCard {
         var body: some View {
             VStack(spacing: 2) {
                 Image("NoSDCard")
-                Text("No SD сard")
+                Text("Нет SD-карты")
                     .font(.system(size: 14, weight: .medium))
                 HStack {
-                    Text("Insert microSD card in Flipper to update firmware")
+                    Text("Для обновления вставьте в Flipper карту microSD")
                         .font(.system(size: 14, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black30)
@@ -23,7 +23,7 @@ extension DeviceUpdateCard {
             Button {
                 retry()
             } label: {
-                Text("Retry")
+                Text("Повторить")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.a2)
             }
@@ -37,10 +37,10 @@ extension DeviceUpdateCard {
         var body: some View {
             VStack(spacing: 2) {
                 Image("NoInternet")
-                Text("No Internet connection")
+                Text("Нет интернета")
                     .font(.system(size: 14, weight: .medium))
                 HStack {
-                    Text("Can’t connect to update server")
+                    Text("Сервер обновлений недоступен")
                         .font(.system(size: 14, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black30)
@@ -52,7 +52,7 @@ extension DeviceUpdateCard {
             Button {
                 retry()
             } label: {
-                Text("Retry")
+                Text("Повторить")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.a2)
             }
@@ -66,10 +66,10 @@ extension DeviceUpdateCard {
         var body: some View {
             VStack(spacing: 2) {
                 Image("ServerError")
-                Text("Unable to download firmware")
+                Text("Не удалось скачать прошивку")
                     .font(.system(size: 14, weight: .medium))
                 HStack {
-                    Text("Can’t connect to update server")
+                    Text("Сервер обновлений недоступен")
                         .font(.system(size: 14, weight: .medium))
                         .multilineTextAlignment(.center)
                         .foregroundColor(.black30)
@@ -81,7 +81,7 @@ extension DeviceUpdateCard {
             Button {
                 retry()
             } label: {
-                Text("Retry")
+                Text("Повторить")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.a2)
             }
@@ -93,7 +93,7 @@ extension DeviceUpdateCard {
         var body: some View {
             VStack(spacing: 2) {
                 Image("UpdateNoDevice")
-                Text("Connect to Flipper to see available updates")
+                Text("Подключите Flipper для проверки обновлений")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(.black30)

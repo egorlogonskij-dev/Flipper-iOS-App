@@ -29,7 +29,7 @@ struct RemoteControlView: View {
         let date = formatter.string(from: .now)
         formatter.dateFormat = "HH.mm.ss"
         let time = formatter.string(from: .now)
-        return "Screenshot \(date) at \(time)"
+        return "Снимок экрана \(date) в \(time)"
     }
 
     // ------------------------------------------------------------------------
@@ -175,7 +175,7 @@ struct RemoteControlView: View {
                 }
             }
             PrincipalToolbarItems(alignment: .leading) {
-                Title("Remote Control")
+                Title("Управление")
             }
         }
         .onReceive(device.$status) { status in

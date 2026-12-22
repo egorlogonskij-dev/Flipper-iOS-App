@@ -11,12 +11,12 @@ struct NotSupportedFeatureAlert: View {
                 .padding(.top, 16)
 
             VStack(spacing: 4) {
-                Text("Flipper Firmware Not Supported")
+                Text("Прошивка Flipper не поддерживается")
                     .font(.system(size: 14, weight: .bold))
                     .multilineTextAlignment(.center)
 
-                Text("This feature requires the " +
-                     "latest Flipper firmware version")
+                Text("Для этой функции нужна " +
+                     "последняя версия прошивки Flipper")
                 .font(.system(size: 14, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.black40)
@@ -27,7 +27,7 @@ struct NotSupportedFeatureAlert: View {
                 selectedTab = .device
                 isPresented = false
             } label: {
-                Text("Go to Firmware Update")
+                Text("Перейти к обновлению")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))

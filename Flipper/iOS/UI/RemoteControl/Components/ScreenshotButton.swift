@@ -11,7 +11,7 @@ extension RemoteControlView {
                 } label: {
                     Image("RemoteScreenshot")
                 }
-                Text("Screenshot")
+                Text("Снимок экрана")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.a1)
             }

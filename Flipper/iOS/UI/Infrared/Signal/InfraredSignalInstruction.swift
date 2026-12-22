@@ -29,8 +29,8 @@ struct InfraredSignalInstruction: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(
                     """
-                    Let's test some buttons to find the
-                    right remote:
+                    Проверим несколько кнопок,
+                    чтобы подобрать пульт.
                     """
                 )
                 .foregroundColor(titleColor)
@@ -40,8 +40,8 @@ struct InfraredSignalInstruction: View {
 
                 Text(
                     """
-                    1. Point your Flipper Zero at the device.
-                    2. Tap the button below.
+                    1. Направьте Flipper Zero на устройство.
+                    2. Нажмите кнопку ниже.
                     """
                 )
                 .foregroundColor(descriptionColor)

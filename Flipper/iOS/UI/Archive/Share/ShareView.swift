@@ -23,7 +23,7 @@ struct ShareView: View {
     var body: some View {
         VStack {
             VStack(spacing: 2) {
-                Text("Share")
+                Text("Поделиться")
                     .font(.system(size: 14, weight: .medium))
 
                 Text(item.filename)
@@ -58,10 +58,10 @@ struct ShareView: View {
                     VStack(spacing: 18) {
                         Spinner()
                         VStack(spacing: 2) {
-                            Text("via Secure Link")
+                            Text("По защищённой ссылке")
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(.a1)
-                            Text("Expires in 30 days")
+                            Text("Действует 30 дней")
                                 .font(.system(size: 10, weight: .medium))
                                 .foregroundColor(.black30)
                         }

@@ -36,7 +36,7 @@ struct ConnectionRow: View {
                             onConnectAction()
                         }
                     } label: {
-                        Text("Connect")
+                        Text("Подключить")
                             .font(.system(size: 12, weight: .bold))
                             .roundedButtonStyle(
                                 height: 36,

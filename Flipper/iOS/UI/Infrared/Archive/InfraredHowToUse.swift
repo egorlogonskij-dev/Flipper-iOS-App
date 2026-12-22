@@ -31,11 +31,11 @@ struct InfraredHowToUseDialog: View {
                 .padding(.top, 16)
 
             VStack(spacing: 4) {
-                Text("How to Use")
+                Text("Как пользоваться")
                     .font(.system(size: 14, weight: .bold))
 
-                Text("Point Flipper Zero at the device. Tap or hold " +
-                     "the button from your phone to send the signal remotely")
+                Text("Направьте Flipper Zero на устройство. Чтобы отправить " +
+                     "сигнал, нажмите или удерживайте кнопку на телефоне")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(descriptionColor)
@@ -45,7 +45,7 @@ struct InfraredHowToUseDialog: View {
             Button {
                 isPresented = false
             } label: {
-                Text("Got It")
+                Text("Понятно")
                     .frame(height: 41)
                     .frame(maxWidth: .infinity)
                     .font(.system(size: 14, weight: .bold))
