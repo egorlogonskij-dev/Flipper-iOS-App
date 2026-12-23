@@ -15,12 +15,14 @@ for runtime in sorted(devices, reverse=True):
             sys.exit(0)
 sys.exit("No iPhone simulator available")
 ')
-xcodebuild -quiet -project Flipper/Flipper.xcodeproj \
+# Let Xcode select the SDK per target. MacroPlugin runs on the Mac.
+xcodebuild -project Flipper/Flipper.xcodeproj \
     -scheme 'Flipper(iOS)' -configuration Release \
-    -destination "platform=iOS Simulator,id=$udid" -sdk iphonesimulator \
+    -destination "platform=iOS Simulator,id=$udid" \
     -derivedDataPath "$derived" -onlyUsePackageVersionsFromResolvedFile \
     -skipMacroValidation CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" ONLY_ACTIVE_ARCH=YES \
+    SWIFT_ENABLE_EXPLICIT_MODULES=NO \
     CURRENT_PROJECT_VERSION=1 FLIPPER_PACKAGE_RU=YES build
 
 app="$derived/Build/Products/Release-iphonesimulator/Flipper.app"
