@@ -5,6 +5,8 @@ extension DeviceUpdateCard {
     struct CardStateReady: View {
         @EnvironmentObject var updateModel: UpdateModel
         @State private var showFileImporter = false
+        @State private var pickedFile: URL?
+        @State private var showWrongType = false
 
         let state: UpdateModel.State.Ready
         let startUpdate: () -> Void
@@ -51,12 +53,13 @@ extension DeviceUpdateCard {
 
                 if updateChannel == .custom {
                     ChooseFileButton {
+                        pickedFile = nil
                         showFileImporter = true
                     }
 
                     VStack {
                         Text(
-                            "Выберите файл прошивки в формате .tgz"
+                            "Коснитесь архива обновления .tgz один раз"
                         )
                         .font(.system(size: 12, weight: .medium))
                         .multilineTextAlignment(.center)
@@ -81,22 +84,38 @@ extension DeviceUpdateCard {
                     .padding(.horizontal, 12)
                 }
             }
-            .fileImporter(
+            .sheet(
                 isPresented: $showFileImporter,
-                allowedContentTypes: [.gzip]
-            ) { result in
-                guard case .success(let url) = result else {
-                    return
+                onDismiss: finishPicking
+            ) {
+                FirmwarePicker { url in
+                    pickedFile = url
+                    showFileImporter = false
                 }
-                customUpdateFileChosen(url)
+            }
+            .alert("Нужен файл .tgz", isPresented: $showWrongType) {
+                Button("Закрыть", role: .cancel) {}
+            } message: {
+                Text("Выберите архив обновления для Flipper Zero. " +
+                    "Распаковывать или переименовывать его не нужно.")
             }
             .onOpenURL { url in
                 detectCustomUpdateURL(url)
             }
         }
 
+        func finishPicking() {
+            guard let url = pickedFile else { return }
+            pickedFile = nil
+            guard FirmwareFile.accepts(url) else {
+                showWrongType = true
+                return
+            }
+            customUpdateFileChosen(url)
+        }
+
         func detectCustomUpdateURL(_ url: URL) {
-            if url.isFileURL, url.pathExtension == "tgz" {
+            if FirmwareFile.accepts(url) {
                 customUpdateFileChosen(url)
             } else if url.host == "lab.flipper.net" {
                 customUpdateURLChosen(url)

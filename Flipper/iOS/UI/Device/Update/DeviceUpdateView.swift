@@ -29,6 +29,7 @@ struct DeviceUpdateView: View {
 
     var title: String {
         switch state {
+        case .error(.firmwareFile): return "Ошибка файла прошивки"
         case .error(.noInternet): return "Обновление не началось"
         case .error(.noCard): return "Не удалось обновить"
         case .error(.noDevice): return "Не удалось обновить"
@@ -41,7 +42,7 @@ struct DeviceUpdateView: View {
         switch state {
         case .error(let error):
             switch error {
-            case .noInternet, .noDevice, .cantConnect:
+            case .noInternet, .noDevice, .cantConnect, .firmwareFile:
                 FlipperDeadImage()
             case .noCard:
                 FlipperFlashingIssueImage()
@@ -67,6 +68,10 @@ struct DeviceUpdateView: View {
                 .padding(.top, 19)
 
             switch state {
+            case .error(.firmwareFile(let problem)):
+                Text(fileMessage(problem))
+                    .multilineTextAlignment(.center)
+                    .padding(24)
             case .error(.cantConnect):
                 NoInternetView { start() }
                     .padding(.top, 38)
@@ -133,6 +138,17 @@ struct DeviceUpdateView: View {
         }
         .onChange(of: scenePhase) { newValue in
             UIApplication.shared.isIdleTimerDisabled = newValue == .active
+        }
+    }
+
+    func fileMessage(_ problem: FirmwareFile.Problem) -> String {
+        switch problem {
+        case .unreadable:
+            return "Не удалось прочитать файл. Сохраните копию в папку " +
+                "«На моём iPhone» и выберите её снова."
+        case .invalidArchive:
+            return "Архив повреждён или в нём нет комплекта обновления. " +
+                "Выберите файл .tgz с манифестом update.fuf."
         }
     }
 

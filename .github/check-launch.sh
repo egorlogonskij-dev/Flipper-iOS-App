@@ -23,7 +23,7 @@ xcodebuild -project Flipper/Flipper.xcodeproj \
     -skipMacroValidation CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" ONLY_ACTIVE_ARCH=YES \
     SWIFT_ENABLE_EXPLICIT_MODULES=NO \
-    CURRENT_PROJECT_VERSION=1 FLIPPER_PACKAGE_RU=YES build
+    CURRENT_PROJECT_VERSION=2 FLIPPER_PACKAGE_RU=YES build
 
 app="$derived/Build/Products/Release-iphonesimulator/Flipper.app"
 bundle=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")

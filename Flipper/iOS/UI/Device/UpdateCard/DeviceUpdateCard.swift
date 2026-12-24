@@ -55,11 +55,11 @@ struct DeviceUpdateCard: View {
                     CardStateInProgress()
 
                 case .ready(let state):
-                    CardStateReady(state: state) {
-                        prepareUpdate {
-                            showConfirmUpdate.wrappedValue = true
-                        }
-                    }
+                    CardStateReady(state: state, startUpdate: confirmUpdate)
+
+                case .error(.firmwareFile):
+                    CardStateReady(
+                        state: .channelUpdate, startUpdate: confirmUpdate)
 
                 case .error(.noCard):
                     CardNoSDError(retry: update)
@@ -142,6 +142,12 @@ struct DeviceUpdateCard: View {
 
     func update() {
         updateModel.updateAvailableFirmware()
+    }
+
+    private func confirmUpdate() {
+        prepareUpdate {
+            showConfirmUpdate.wrappedValue = true
+        }
     }
 
     private func prepareUpdate(action: () -> Void) {

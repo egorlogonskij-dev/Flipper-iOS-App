@@ -11,6 +11,13 @@ public func migration() async {
         UserDefaults.lastBuild = Bundle.buildVersion
     }
 
+    // RU builds use a separate counter. Store migration thresholds and
+    // downgrade resets from the App Store builds do not apply here.
+    let package = Bundle.main.infoDictionary?["FlipperRussianPackage"]
+    if package as? String == "YES" {
+        return
+    }
+
     // guard pre-migration apps
     guard UserDefaults.lastVersion != "()" else {
         await resetStorage()

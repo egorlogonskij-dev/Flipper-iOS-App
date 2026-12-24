@@ -83,6 +83,7 @@ public class UpdateModel: ObservableObject {
             case noDevice
             case noInternet
             case cantConnect
+            case firmwareFile(FirmwareFile.Problem)
         }
     }
 
@@ -367,8 +368,7 @@ public class UpdateModel: ObservableObject {
         }
         updateTaskHandle = Task {
             do {
-                let bytes = try await downloadFirmware(firmware.url)
-                let bundle = try await UpdateBundle(unpacking: bytes)
+                let bundle = try await loadBundle(firmware.url)
 
                 try await prepareForUpdate()
                 try await provideRegion()
@@ -382,8 +382,27 @@ public class UpdateModel: ObservableObject {
         }
     }
 
+    private func loadBundle(_ url: URL) async throws -> UpdateBundle {
+        let bytes = try await downloadFirmware(url)
+        do {
+            let bundle = try await UpdateBundle(unpacking: bytes)
+            if url.isFileURL {
+                guard case let .directory(root) = bundle.entries.first else {
+                    throw FirmwareFile.Problem.invalidArchive
+                }
+                try FirmwareFile.checkLayout(
+                    root: root, files: bundle.files.map(\.name))
+            }
+            return bundle
+        } catch where url.isFileURL {
+            throw FirmwareFile.Problem.invalidArchive
+        }
+    }
+
     private func handleInstallError(_ error: Swift.Error) {
         switch error {
+        case let problem as FirmwareFile.Problem:
+            state = .error(.firmwareFile(problem))
         case _ as URLError:
             state = .error(.cantConnect)
         case let error as Peripheral.Error
@@ -523,7 +542,7 @@ extension UpdateModel {
     ) {
         let result: Analytics.UpdateResult
         switch error {
-        case .cantConnect, .noInternet: result = .failedDownload
+        case .cantConnect, .noInternet, .firmwareFile: result = .failedDownload
         case .noCard, .noDevice: result = .failedUpload
         }
         analytics.flipperUpdateResult(
